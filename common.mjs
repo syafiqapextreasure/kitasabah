@@ -21,6 +21,8 @@ export const audiences = [
   "Youth and jobseekers",
   "Community members",
   "Small entrepreneurs",
+  "Low-income families",
+  "Rural and underserved communities",
 ];
 export const topics = [
   "General enquiry",

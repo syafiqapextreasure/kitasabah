@@ -35,7 +35,7 @@
 }
 
 .header-inner {
-  width: min(88%, 1348px);
+  width: 88%;
   min-height: calc(75 * var(--art-unit));
   display: flex;
   justify-content: space-between;
@@ -98,7 +98,7 @@
 }
 
 .footer-inner {
-  width: min(92.4%, 1412px);
+  width: 92.4%;
   min-height: calc(78 * var(--art-unit));
   margin: auto;
   display: grid;
@@ -207,7 +207,15 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #124757 url("/brand/hero.webp") center 45% / cover;
+  background: #124757;
+}
+
+.home-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -227,7 +235,7 @@
 }
 
 .home-hero-content {
-  width: min(94%, 1410px);
+  width: 94%;
   margin: auto;
   padding-block: calc(113 * var(--art-unit)) calc(129 * var(--art-unit));
 }
@@ -303,7 +311,7 @@
 .programme-finder {
   position: relative;
   z-index: 1;
-  width: min(76.4%, 1169px);
+  width: 76.4%;
   margin: calc(-90 * var(--art-unit)) auto 0;
   display: grid;
   grid-template-columns: 1.06fr 2fr;
@@ -402,7 +410,7 @@
   grid-template-columns: 37.3% 1fr;
   align-items: stretch;
   gap: calc(43 * var(--art-unit));
-  width: min(88.7%, 1358px);
+  width: 88.7%;
   margin: auto;
 }
 
@@ -487,9 +495,9 @@
 .home-approach-inner {
   display: grid;
   grid-template-columns: 26.55% repeat(3, 1fr);
-  width: min(89.1%, 1363px);
+  width: 89.1%;
   min-height: inherit;
-  margin-inline: max(6.25%, calc((100% - 1363px) / 2)) auto;
+  margin-inline: 6.25% auto;
   align-items: start;
   padding-block: calc(16 * var(--art-unit)) calc(43 * var(--art-unit));
 }
@@ -537,7 +545,7 @@
 }
 
 .home-about {
-  width: min(90.3%, 1381px);
+  width: 90.3%;
   margin: auto;
   display: grid;
   grid-template-columns: 59.2% 1fr;
@@ -580,7 +588,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: calc(19 * var(--art-unit));
-  width: min(92.4%, 1413px);
+  width: 92.4%;
   padding-bottom: calc(22 * var(--art-unit));
   margin: auto;
 }
@@ -699,35 +707,16 @@
 }
 
 @media (min-width: 1531px) {
-  .header-inner {
-    width: min(88%, 1528px);
-  }
-  .footer-inner,
-  .home-action-cards {
-    width: min(92.4%, 1600px);
-  }
   .home-hero {
     min-height: max(calc(403 * var(--art-unit)), min(38vw, 780px));
   }
   .home-hero-content {
     padding-top: min(10.7vw, 215px);
   }
-  .home-hero-art {
-    background-position: center top;
+  .home-hero-art img {
+    object-position: center top;
   }
-  .programme-finder {
-    width: min(76.4%, 1326px);
-  }
-  .home-pillars-inner {
-    width: min(88.7%, 1541px);
-  }
-  .home-approach-inner {
-    width: min(89.1%, 1550px);
-    margin-inline: max(6.25%, calc((100% - 1550px) / 2)) auto;
-  }
-  .home-about {
-    width: min(90.3%, 1564px);
-  }
+
 }
 
 @media (max-width: 820px) {

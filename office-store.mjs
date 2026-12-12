@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { plan2027 } from "./plan-2027.mjs";
 
 export class CommunityOffice extends DurableObject {
   constructor(ctx, env) {
@@ -10,6 +11,27 @@ export class CommunityOffice extends DurableObject {
     this.db.exec(
       "CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, payload TEXT NOT NULL, received INTEGER NOT NULL, expires INTEGER NOT NULL)",
     );
+    this.db.exec(
+      "CREATE TABLE IF NOT EXISTS applied_plans (name TEXT PRIMARY KEY)",
+    );
+    if (
+      !this.db
+        .exec("SELECT name FROM applied_plans WHERE name='2027-v1'")
+        .toArray().length
+    ) {
+      ctx.storage.transactionSync(() => {
+        for (const record of plan2027) {
+          const value = JSON.stringify(record);
+          this.db.exec(
+            "INSERT OR IGNORE INTO documents(id,draft,published,version) VALUES(?,?,?,1)",
+            record.id,
+            value,
+            value,
+          );
+        }
+        this.db.exec("INSERT INTO applied_plans VALUES('2027-v1')");
+      });
+    }
   }
   live() {
     return this.db

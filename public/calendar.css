@@ -1,0 +1,281 @@
+.year-calendar {
+  --cal-ink: #083e44;
+  --cal-edge: #c7ddda;
+  color: var(--cal-ink);
+  background: #eff7f4;
+  margin-top: clamp(18px, 2vw, 40px);
+  scroll-margin-top: 1rem;
+}
+.cal-heading {
+  padding: clamp(1.6rem, 3.6vw, 4rem) clamp(20px, 4.2vw, 90px);
+  background: #00474e url("/brand/approach-hills.png") center bottom/100% auto
+    no-repeat;
+  color: #fff;
+}
+.cal-heading h2 {
+  font-size: clamp(2rem, 3.6vw, 3.8rem);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+.cal-heading p {
+  max-width: 70ch;
+  margin: 0.8rem 0 0;
+  line-height: 1.5;
+}
+.cal-body {
+  padding: 1.2rem clamp(15px, 4.2vw, 90px) 2rem;
+}
+.cal-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--cal-edge);
+  padding-bottom: 0.7rem;
+}
+.cal-months a,
+.cal-arrow {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  border-radius: 0.42rem;
+  font-weight: 700;
+  min-height: 44px;
+}
+.cal-months a:hover,
+.cal-arrow:hover {
+  background: #dbeae3;
+}
+.cal-months [aria-current] {
+  background: #084c51 !important;
+  color: white;
+}
+.cal-filters {
+  display: flex;
+  align-items: end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.cal-filters label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.cal-filters select {
+  display: block;
+  max-width: 100%;
+  color: #123e44;
+  border: 1px solid #89aaa8;
+  background: white;
+  border-radius: 0.32rem;
+  min-height: 44px;
+  padding: 0.35rem 0.55rem;
+  margin-top: 0.16rem;
+}
+.cal-filters button {
+  background: #426c08;
+  color: white;
+  font-weight: 700;
+  border: 0;
+  border-radius: 0.32rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+}
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 4rem);
+}
+.cal-sheet {
+  padding: 0.9rem 1.2rem 1.1rem;
+  border: 1px solid var(--cal-edge);
+  border-radius: 0.85rem;
+  background: white;
+  box-shadow: 0 6px 20px #073e410a;
+}
+.cal-month-head,
+.cal-month-head > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+.cal-month-head h3,
+.cal-agenda h3 {
+  margin: 0.3rem 0;
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  letter-spacing: -0.04em;
+}
+.cal-month-head h3 span {
+  color: #557573;
+  font-weight: 450;
+}
+.cal-arrow {
+  width: 44px;
+  font-size: 1.65rem;
+  border: 1px solid var(--cal-edge);
+  line-height: 1;
+}
+.cal-arrow.muted {
+  opacity: 0.3;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.16rem;
+  text-align: center;
+  margin-top: 0.7rem;
+}
+.cal-grid b {
+  font-size: 0.82rem;
+  color: #4a6967;
+  padding: 0.5rem 0;
+}
+.cal-day {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: clamp(44px, 3vw, 65px);
+  font-variant-numeric: tabular-nums;
+}
+.cal-day.scheduled {
+  background: #e0efcd;
+  border-radius: 0.45rem;
+  color: #173d0f;
+  font-weight: 750;
+  text-decoration: none;
+}
+.cal-day.scheduled:hover {
+  background: #c9e6ad;
+}
+.cal-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  position: absolute;
+  bottom: 4px;
+}
+.cal-dots i,
+.cal-tag i {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 100%;
+}
+.tone-0 {
+  background: #956088;
+}
+.tone-1 {
+  background: #008286;
+}
+.tone-2 {
+  background: #4970a5;
+}
+.tone-3 {
+  background: #ac690b;
+}
+.tone-4 {
+  background: #50732c;
+}
+.cal-agenda {
+  align-self: start;
+}
+.cal-agenda article {
+  display: grid;
+  grid-template-columns: 3.7rem 1fr;
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cal-edge);
+  scroll-margin-top: 1rem;
+}
+.cal-agenda article:target {
+  background: #e1efda;
+}
+.cal-agenda time {
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--cal-edge);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: white;
+}
+.cal-agenda time small {
+  width: 100%;
+  background: #005159;
+  text-align: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cal-agenda time strong {
+  font-size: 1.7rem;
+}
+.cal-agenda h4 {
+  font-size: clamp(1.13rem, 1.6vw, 1.65rem);
+  line-height: 1.25;
+  margin: 0.2rem 0;
+}
+.cal-agenda h4 a {
+  text-decoration: none;
+}
+.cal-agenda h4 a:hover {
+  text-decoration: underline;
+}
+.cal-agenda p {
+  margin: 0;
+}
+.cal-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.cal-tag i {
+  margin-right: 0.4em;
+}
+.cal-swap .cal-layout {
+  animation: cal-enter 0.35s ease-out;
+}
+@keyframes cal-enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .cal-months {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .cal-layout {
+    grid-template-columns: 1fr;
+  }
+  .cal-filters label {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .cal-filters select {
+    width: 100%;
+  }
+  .cal-sheet {
+    padding: 0.65rem;
+  }
+  .cal-body {
+    padding-inline: clamp(8px, 3vw, 20px);
+  }
+  .cal-months a {
+    min-height: 44px;
+  }
+  .cal-heading {
+    background-size: auto 3.2rem;
+    padding-bottom: 2.3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cal-swap .cal-layout {
+    animation: none;
+  }
+}

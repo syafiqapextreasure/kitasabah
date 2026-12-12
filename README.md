@@ -10,7 +10,7 @@ npm ci
 npm run dev
 ```
 
-Wrangler prints the local address. Local records belong to the development environment. The programme directory starts empty. Visit `/programmes/?preview=1` to inspect the labelled sample directory, and `/programmes/digital-skills-workshop/` for the sample detail layout. Both previews request no indexing.
+Wrangler prints the local address. Local records belong to the development environment. The programme directory starts with 30 proposed sessions across all 12 months of 2027, six per pillar. The homepage calendar, directory and pillar pages read the same published records. Visit `/programmes/?preview=1` to inspect the labelled sample directory, and `/programmes/digital-skills-workshop/` for the sample detail layout. Both previews request no indexing.
 
 ## Deploy on Cloudflare Workers
 
@@ -22,7 +22,7 @@ After deployment, attach **www.kitasabah.com** as a Worker custom domain in the 
 
 Set strong, different Worker secrets named `EDITOR_PASSWORD` and `PUBLISHER_PASSWORD` with Wrangler secret put or the Cloudflare dashboard. Keep local secrets in the ignored .dev.vars file. Visit `/manage/` over HTTPS and sign in as **editor** or **publisher** with the corresponding secret. Editors save drafts and preview them. Publishers also publish, withdraw and read the staff enquiry inbox. Existing pages stay live while a revised draft is being prepared. Concurrent edits prompt the second editor to reopen the record.
 
-Create a programme, choose its audience and pillar, enter eligibility and participation details, and publish. Programme URLs use the stable slug. The directory, related pillar list and XML sitemap update from published records. Open registration closes automatically at its Sabah-local deadline. Editors can also update pillar introductions.
+The 2027 plan imports once per database. Publishers can reschedule or withdraw individual entries without the import restoring them. Set the calendar date to make a programme appear in that month of the 2027 calendar. Proposed sessions accept enquiries only. Create a programme, choose its audience and pillar, enter eligibility and participation details, and publish. Programme URLs use the stable slug. The directory, related pillar list and XML sitemap update from published records. Open registration closes automatically at its Sabah-local deadline. Editors can also update pillar introductions.
 
 ## Opening enquiries
 

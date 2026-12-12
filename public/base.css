@@ -12,6 +12,7 @@ html {
   font-size: clamp(100%, calc(72% + 0.48vw), 155%);
   scroll-behavior: smooth;
   color-scheme: light;
+  --page-gutter: clamp(16px, 4.2vw, 72px);
 }
 body {
   margin: 0;
@@ -55,7 +56,8 @@ h3 {
   text-wrap: balance;
 }
 .office {
-  width: min(88%, 68rem);
+  width: 100%;
+  padding-inline: var(--page-gutter);
   margin: 2rem auto 3rem;
 }
 .office label {

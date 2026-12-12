@@ -1,4 +1,5 @@
 import { home, header, footer } from "./home.mjs";
+import { calendar } from "./calendar.mjs";
 import { renderInterior, routes } from "./interiors.mjs";
 import { esc, pillars, inboxOpen, retention, json, topics } from "./common.mjs";
 import { manage, listing, programmePage, isOpen } from "./management.mjs";
@@ -68,7 +69,7 @@ function htmlPage(path, env, body, title, description, noindex, status = 200) {
     "@id": origin + "/#organisation",
     name: "KITA SABAH",
     url: origin + "/",
-    logo: origin + "/brand/logo.png",
+    logo: origin + "/brand/logo.svg",
     areaServed: { "@type": "AdministrativeArea", name: "Sabah, Malaysia" },
   };
   const page = {
@@ -115,7 +116,7 @@ function htmlPage(path, env, body, title, description, noindex, status = 200) {
     });
   }
   return new Response(
-    `<!doctype html><html lang="en-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"><link rel="canonical" href="${esc(url)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_MY"><meta property="og:site_name" content="KITA SABAH"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${origin}/brand/hero.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/site.css">${path !== "/" ? '<link rel="stylesheet" href="/interiors.css">' : ""}<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script><script type="module" src="/ui.js"></script></head><body>${header(path)}<main id="main" tabindex="-1">${body}</main>${footer()}</body></html>`,
+    `<!doctype html><html lang="en-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"><link rel="canonical" href="${esc(url)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_MY"><meta property="og:site_name" content="KITA SABAH"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${origin}/brand/hero.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/site.css">${path === "/" ? '<link rel="stylesheet" href="/calendar.css"><script type="module" src="/calendar.js"></script>' : ""}${path !== "/" ? '<link rel="stylesheet" href="/interiors.css">' : ""}<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script><script type="module" src="/ui.js"></script></head><body>${header(path)}<main id="main" tabindex="-1">${body}</main>${footer()}</body></html>`,
     {
       status,
       headers: {
@@ -247,12 +248,14 @@ export default {
     live.pillarIntro = docs.find((d) => d.id === "pillar:" + pillar)?.intro;
     if (programmes.length)
       live.directoryHtml = listing(programmes, u.searchParams);
-    const related = programmes.filter((d) => d.pillar === pillar && isOpen(d));
+    const related = programmes.filter(
+      (d) => d.pillar === pillar && (isOpen(d) || d.status === "Proposed"),
+    );
     if (related.length)
       live.relatedHtml = listing(related, new URLSearchParams());
     let body =
       path === "/"
-        ? home()
+        ? home() + calendar(programmes, u.searchParams)
         : detail
           ? programmePage(detail)
           : renderInterior(path, u.searchParams, live);

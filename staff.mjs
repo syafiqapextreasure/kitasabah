@@ -55,6 +55,7 @@ const labels = {
   status: "Availability",
   location: "District, venue or online format",
   dates: "Dates",
+  calendarDate: "Calendar date (Sabah local date)",
   language: "Language",
   cost: "Cost",
   deadline: "Registration deadline in Sabah time",
@@ -74,7 +75,7 @@ const required = [
 const options = {
   pillar: Object.keys(pillars),
   audience: audiences,
-  status: ["Upcoming", "Open", "Closed", "Completed"],
+  status: ["Upcoming", "Open", "Proposed", "Closed", "Completed"],
 };
 function field(key, p, id) {
   const value = p[key] ?? "";
@@ -118,9 +119,11 @@ function field(key, p, id) {
       ' type="' +
       (key === "deadline"
         ? "datetime-local"
-        : key === "registration"
-          ? "url"
-          : "text") +
+        : key === "calendarDate"
+          ? "date"
+          : key === "registration"
+            ? "url"
+            : "text") +
       '" value="' +
       esc(val) +
       '" maxlength="500" ' +
@@ -184,6 +187,14 @@ export async function manage(request, env, office) {
       record = { type: "programme" };
       for (const key of Object.keys(labels))
         record[key] = (data[key] || "").trim();
+      if (
+        record.calendarDate &&
+        (!/^\d{4}-\d{2}-\d{2}$/.test(record.calendarDate) ||
+          !Number.isFinite(Date.parse(record.calendarDate)) ||
+          new Date(record.calendarDate).toISOString().slice(0, 10) !==
+            record.calendarDate)
+      )
+        return page("Choose a valid calendar date.", 422);
       if (
         required.some((k) => !record[k]) ||
         !/^([a-z0-9]+-)*[a-z0-9]+$/.test(record.slug) ||

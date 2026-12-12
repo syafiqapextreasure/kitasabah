@@ -1,3 +1,4 @@
+import { audiences } from "./common.mjs";
 const pillars = [
   [
     "Women Empowerment",
@@ -146,8 +147,30 @@ const esc = (s) =>
         c
       ],
   );
-const img = (file, alt = "", cls = "") =>
-  `<img class="${cls}" src="/art/${file}.webp" alt="${esc(alt)}" decoding="async">`;
+const leadPhotos = new Set([
+  "about", "children", "contact", "directory", "innovation", "partner",
+  "pillars", "research", "serve", "women", "workshop", "youth",
+]);
+const extraWidePhotos = new Set(["about", "serve", "pillars", "workshop"]);
+
+function img(file, alt = "", cls = "") {
+  const attrs = `class="${cls}" alt="${esc(alt)}" decoding="async"`;
+  if (/^(?:i\d\d|(?:approach|audience|detail|mission|partner|tell)\d|leaves|sprout)$/.test(file)) {
+    return `<img ${attrs} src="/art/${file}.svg">`;
+  }
+
+  const sample = /^sample\d$/.test(file);
+  const row = /^row\d$/.test(file);
+  const supporting = file === "privacy" || sample || row;
+  if (!supporting && !leadPhotos.has(file)) return `<img ${attrs} src="/art/${file}.webp">`;
+
+  const widths = supporting ? [360, 720, 1200] : [480, 960, 1600];
+  if (extraWidePhotos.has(file)) widths.push(1920);
+  const sizes = sample ? "(max-width: 600px) 92vw, 22vw" : supporting ? "(max-width: 800px) 92vw, 34vw" : "(max-width: 800px) 92vw, 57vw";
+  const srcset = widths.map((width) => `/art/${file}-${width}.webp ${width}w`).join(", ");
+  const loading = supporting || file === "serve" ? ' loading="lazy"' : "";
+  return `<img ${attrs} src="/art/${file}-${widths[1]}.webp" srcset="${srcset}" sizes="${sizes}"${loading}>`;
+}
 const button = (label, url, outline = false) =>
   `<a class="btn${outline ? " outline" : ""}" href="${esc(url)}">${esc(label)} <span aria-hidden="true">→</span></a>`;
 const enquiry = (topic = "General enquiry", data = {}) =>
@@ -246,14 +269,7 @@ function about() {
     )
   );
 }
-const audiences = [
-  "Adult learners",
-  "Single mothers and women",
-  "School students",
-  "Youth and jobseekers",
-  "Community members",
-  "Small entrepreneurs",
-];
+
 const samples = [
   ["Digital skills workshop", 4, "Adult learners", "workshop"],
   ["Planning your next career step", 2, "Youth and jobseekers", "youth"],

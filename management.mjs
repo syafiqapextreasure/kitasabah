@@ -4,6 +4,17 @@ export const statusOf = (p) =>
     ? "Closed"
     : p.status;
 export const isOpen = (p) => ["Upcoming", "Open"].includes(statusOf(p));
+const displayDate = (p) =>
+  [
+    p.calendarDate &&
+      new Intl.DateTimeFormat("en-GB", {
+        dateStyle: "long",
+        timeZone: "UTC",
+      }).format(new Date(p.calendarDate)),
+    p.dates,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 const url = (p) => "/programmes/" + p.slug + "/";
 export function listing(items, q) {
   const selected = items
@@ -14,7 +25,10 @@ export function listing(items, q) {
     )
     .sort(
       (a, b) =>
-        Number(isOpen(b)) - Number(isOpen(a)) || a.title.localeCompare(b.title),
+        Number(isOpen(b)) - Number(isOpen(a)) ||
+        Number(b.status === "Proposed") - Number(a.status === "Proposed") ||
+        (a.calendarDate || "9999").localeCompare(b.calendarDate || "9999") ||
+        a.title.localeCompare(b.title),
     );
   return (
     '<div class="office-results">' +
@@ -22,7 +36,7 @@ export function listing(items, q) {
       ? selected
           .map(
             (p) =>
-              `<article><strong>${esc(statusOf(p))}</strong><h3><a href="${url(p)}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p><p>${esc(pillars[p.pillar])} · ${esc(p.audience)} · ${esc(p.location)} · ${esc(p.dates)}</p></article>`,
+              `<article><p class="listing-date">${esc(displayDate(p))} · ${esc(statusOf(p))}</p><h3><a href="${url(p)}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p><p>${esc(pillars[p.pillar])} · ${esc(p.audience)} · ${esc(p.location)}</p></article>`,
           )
           .join("")
       : '<p>No programmes match these filters. <a href="/programmes/">Clear filters</a></p>') +
@@ -37,12 +51,12 @@ export function programmePage(p) {
     Pillar: pillars[p.pillar],
     Audience: p.audience,
     Location: p.location,
-    Dates: p.dates,
+    Dates: displayDate(p),
     Language: p.language,
     Cost: p.cost,
     Availability: statusOf(p),
   };
-  return `<article class="office"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/programmes/">Programmes</a></nav><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><div class="office-grid"><section><h2>Programme overview</h2><p>${esc(p.description)}</p><h2>Who can take part</h2><p>${esc(p.eligibility)}</p>${p.results ? "<h2>Programme outcomes</h2><p>" + esc(p.results) + "</p>" : ""}</section><section><h2>Programme details</h2><dl>${Object.entries(
+  return `<article class="office public-programme"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/programmes/">Programmes</a></nav><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><div class="office-grid"><section><h2>Programme overview</h2><p>${esc(p.description)}</p><h2>Who can take part</h2><p>${esc(p.eligibility)}</p>${p.results ? "<h2>Programme outcomes</h2><p>" + esc(p.results) + "</p>" : ""}</section><section><h2>Programme details</h2><dl>${Object.entries(
     facts,
   )
     .map(

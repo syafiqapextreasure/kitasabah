@@ -4,9 +4,8 @@
   --mint: #e1f5f3;
   --lime: #78a900;
   color: var(--ink);
-  max-width: 1440px;
-  margin: auto;
-  padding: clamp(16px, 2.3vw, 34px) clamp(20px, 4.2vw, 64px);
+  width: 100%;
+  padding: clamp(16px, 2.3vw, 34px) var(--page-gutter);
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.36;
 }
@@ -1014,12 +1013,12 @@
 .ip-about .icall.ilight h2 {
   font-size: clamp(1.3rem, 2.4vw, 2.15rem);
   padding-left: clamp(44px, 7vw, 95px);
-  background: url("/art/leaves.webp") left center / auto 60% no-repeat;
+  background: url("/art/leaves.svg") left center / auto 60% no-repeat;
 }
 
 .icontact aside h3 {
   padding-left: 2em;
-  background: url("/art/leaves.webp") left top / 1.55em auto no-repeat;
+  background: url("/art/leaves.svg") left top / 1.55em auto no-repeat;
 }
 
 .icontact aside > p {
@@ -1217,7 +1216,7 @@
 }
 
 .idetails > p {
-  background: #eaf6d8 url("/art/leaves.webp") 12px center / 23px auto no-repeat;
+  background: #eaf6d8 url("/art/leaves.svg") 12px center / 23px auto no-repeat;
   font-size: 1rem;
   font-weight: 650;
   padding: 12px 12px 12px 45px;
@@ -1284,5 +1283,209 @@
   .ip-partner .plain article + article {
     border-left: 0;
     border-top: 1px solid #d2e3e2;
+  }
+}
+/* Published programme records share the directory and pillar page layouts. */
+.office-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.4vw, 30px);
+}
+
+.office-results > article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: clamp(18px, 1.6vw, 36px);
+  background: linear-gradient(125deg, #f1faf8, #fff);
+  border: 1px solid #c4dcd7;
+  border-top: 4px solid #709711;
+  border-radius: 13px;
+}
+
+.office-results .listing-date {
+  color: #476b08;
+  font-weight: 750;
+  font-size: 0.87rem;
+}
+
+.office-results article h3 {
+  line-height: 1.2;
+}
+
+.office-results article h3 a {
+  text-decoration: none;
+}
+
+.office-results article h3 a:hover {
+  text-decoration: underline;
+}
+
+.office-results article p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.office-results article p:last-child {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid #d5e6e1;
+  color: #35585c;
+  font-size: 0.86rem;
+}
+
+.irelated:has(.office-results) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding-inline: 0;
+}
+
+.irelated:has(.office-results) > div {
+  display: contents;
+}
+
+.irelated:has(.office-results) > .btn {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.irelated .office-results {
+  grid-column: 1 / -1;
+}
+
+.office.public-programme {
+  color: #073d47;
+  margin: 0;
+  padding-block: clamp(20px, 2.3vw, 38px) clamp(28px, 4vw, 72px);
+}
+
+.public-programme > nav {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.public-programme nav a {
+  color: #4b680d;
+}
+
+.public-programme > h1 {
+  max-width: 30ch;
+  margin: 0.48em 0 0;
+  font-size: clamp(2.3rem, 4.2vw, 4.4rem);
+  letter-spacing: -0.045em;
+}
+
+.public-programme > h1::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 5px;
+  margin-top: 0.25em;
+  background: #7da612;
+}
+
+.public-programme > p {
+  margin-block: 1rem 1.6rem;
+  font-size: 1.16rem;
+  max-width: 76ch;
+}
+
+.public-programme .office-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2vw, 40px);
+}
+
+.public-programme .office-grid section {
+  padding: clamp(20px, 2.2vw, 45px);
+  border-radius: 15px;
+}
+
+.public-programme .office-grid section:first-child {
+  background: #e4f4f1 url("/art/sprigs.webp") right bottom / clamp(70px, 8vw, 140px) auto no-repeat;
+}
+
+.public-programme .office-grid section + section {
+  border: 1px solid #c7dcd9;
+  box-shadow: 0 4px 15px #073d470c;
+}
+
+.public-programme section h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.35vw, 2.4rem);
+  letter-spacing: -0.035em;
+}
+
+.public-programme section p + h2 {
+  margin-top: 1.3em;
+}
+
+.public-programme section p {
+  margin: 0.6em 0;
+  max-width: 74ch;
+}
+
+.public-programme dl {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.8fr) minmax(0, 1.25fr);
+}
+
+.public-programme :is(dt, dd) {
+  padding: 0.65em 0.3em;
+  margin: 0;
+  border-bottom: 1px solid #d4e5e2;
+}
+
+.public-programme dt {
+  padding-left: 2.2rem;
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 1.65rem;
+}
+
+.public-programme dt:nth-of-type(1) { background-image: url("/art/detail0.svg"); }
+.public-programme dt:nth-of-type(2) { background-image: url("/art/detail1.svg"); }
+.public-programme dt:nth-of-type(3) { background-image: url("/art/detail2.svg"); }
+.public-programme dt:nth-of-type(4) { background-image: url("/art/detail3.svg"); }
+.public-programme dt:nth-of-type(5) { background-image: url("/art/detail4.svg"); }
+.public-programme dt:nth-of-type(6) { background-image: url("/art/detail5.svg"); }
+.public-programme dt:nth-of-type(7) { background-image: url("/art/detail6.svg"); }
+
+.public-programme .action {
+  background: #567c05;
+  font-weight: 700;
+}
+
+.public-programme .action:hover {
+  background: #426300;
+}
+
+@media (min-width: 1850px) {
+  .office-results {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ihero > .iphoto { max-height: 32vw; }
+  .irow img { max-height: 13.5vw; }
+}
+
+@media (max-width: 1050px) {
+  .office-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .office-results, .public-programme .office-grid, .irelated:has(.office-results) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .irelated:has(.office-results) > .btn {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .public-programme dl {
+    grid-template-columns: minmax(6.6rem, 0.9fr) minmax(0, 1.1fr);
+    font-size: 0.93rem;
   }
 }
