@@ -1,4 +1,32 @@
 import { esc, pillars, audiences, json } from "./common.mjs";
+import { plan2027 } from "./plan-2027.mjs";
+
+const programmePhotos = new Map(plan2027.map(({ id, slug }) => [id, slug]));
+const pillarPhotos = {
+  "women-empowerment": "women",
+  "children-technology": "children",
+  "youth-career-development": "youth",
+  "community-research-solutions": "research",
+  "community-innovation-development": "innovation",
+};
+
+function programmeImage(p, detail = false) {
+  const name = programmePhotos.get(p.id);
+  const base = name ? "/programmes-art/" + name : "/art/" + (pillarPhotos[p.pillar] || "directory");
+  const widths = name ? [480, 900, 1440] : [480, 960, 1600];
+  const sizes = detail
+    ? "(max-width: 680px) 92vw, 54vw"
+    : "(max-width: 680px) 90vw, (max-width: 1050px) 44vw, (min-width: 1850px) 23vw, 30vw";
+  const srcset = widths.map(w => base + "-" + w + ".webp " + w + "w").join(", ");
+  // The image illustrates the activity described in the adjoining heading and text.
+  return `<img class="programme-photo" src="${base}-480.webp" srcset="${srcset}" sizes="${sizes}" width="1440" height="960" alt="" loading="${detail ? "eager" : "lazy"}" decoding="async">`;
+}
+
+function curriculumList(title, text) {
+  const items = (text || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (!items.length) return "";
+  return `<h2>${title}</h2><ul class="programme-learning">${items.map(item => "<li>" + esc(item) + "</li>").join("")}</ul>`;
+}
 export const statusOf = (p) =>
   p.status === "Open" && p.deadline && Date.parse(p.deadline) <= Date.now()
     ? "Closed"
@@ -36,7 +64,7 @@ export function listing(items, q) {
       ? selected
           .map(
             (p) =>
-              `<article><p class="listing-date">${esc(displayDate(p))} · ${esc(statusOf(p))}</p><h3><a href="${url(p)}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p><p>${esc(pillars[p.pillar])} · ${esc(p.audience)} · ${esc(p.location)}</p></article>`,
+              `<article>${programmeImage(p)}<p class="listing-date">${esc(displayDate(p))} · ${esc(statusOf(p))}</p><h3><a href="${url(p)}">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p><p>${esc(pillars[p.pillar])} · ${esc(p.audience)} · ${esc(p.location)}</p></article>`,
           )
           .join("")
       : '<p>No programmes match these filters. <a href="/programmes/">Clear filters</a></p>') +
@@ -56,7 +84,7 @@ export function programmePage(p) {
     Cost: p.cost,
     Availability: statusOf(p),
   };
-  return `<article class="office public-programme"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/programmes/">Programmes</a></nav><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><div class="office-grid"><section><h2>Programme overview</h2><p>${esc(p.description)}</p><h2>Who can take part</h2><p>${esc(p.eligibility)}</p>${p.results ? "<h2>Programme outcomes</h2><p>" + esc(p.results) + "</p>" : ""}</section><section><h2>Programme details</h2><dl>${Object.entries(
+  return `<article class="office public-programme"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/programmes/">Programmes</a></nav><h1>${esc(p.title)}</h1><p>${esc(p.summary)}</p><div class="office-grid"><section>${programmeImage(p, true)}<h2>Programme overview</h2>${(p.description || "").trim().split(/\n\s*\n/).map(paragraph => "<p>" + esc(paragraph) + "</p>").join("")}${curriculumList("What You’ll Practise", p.activities)}${curriculumList("What You’ll Take Away", p.takeaways)}<h2>Who can take part</h2><p>${esc(p.eligibility)}</p>${p.results ? "<h2>Programme outcomes</h2><p>" + esc(p.results) + "</p>" : ""}</section><section><h2>Programme details</h2><dl>${Object.entries(
     facts,
   )
     .map(

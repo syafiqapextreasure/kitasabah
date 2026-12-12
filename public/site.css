@@ -211,11 +211,17 @@
 }
 
 .home-hero-art img {
+  --image-placeholder: #124757;
+  --image-shimmer: #47748566;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
+}
+
+.home-hero-art img[data-image-state="error"] {
+  visibility: hidden;
 }
 
 @supports (animation-timeline: scroll()) {

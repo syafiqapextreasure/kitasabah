@@ -51,3 +51,22 @@ test("a changed, unpublished or undated record does not appear on its old day", 
     assert.ok(!calendar(records, q).includes(first.title));
   }
 });
+
+test("calendar stays on directory and preserves listing state for links and form", () => {
+  const q = new URLSearchParams({preview:"1",example:"1",pillar:"women-empowerment",audience:"Adult learners",month:"4","cal-pillar":"women-empowerment"});
+  const page = calendar(plan2027, q, new Date("2026-01-01"), {path:"/programmes/"});
+  assert.match(page, /action="\/programmes\/#programme-calendar"/);
+  assert.match(page, /name="preview" value="1"/);
+  assert.match(page, /name="example" value="1"/);
+  assert.match(page, /name="pillar" value="women-empowerment"/);
+  assert.match(page, /href="\/programmes\/\?preview=1&amp;example=1&amp;pillar=women-empowerment&amp;audience=Adult\+learners&amp;month=5&amp;cal-pillar=women-empowerment#programme-calendar"/);
+});
+
+test("dated detail starts in its programme month and explicit month wins", () => {
+  const opts = {path:"/programmes/example/",programmeDate:"2027-09-25"};
+  const page = calendar(plan2027, new URLSearchParams(), new Date("2026-01-01"), opts);
+  assert.match(page, /September <span>2027/);
+  assert.match(page, /href="\/programmes\/example\/\?month=10#programme-calendar"/);
+  const changed = calendar(plan2027, new URLSearchParams({month:"2"}), new Date("2026-01-01"), opts);
+  assert.match(changed, /February <span>2027/);
+});

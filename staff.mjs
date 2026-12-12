@@ -51,6 +51,8 @@ const labels = {
   pillar: "Pillar",
   audience: "Audience",
   description: "Programme overview",
+  activities: "Learning activities (one per line)",
+  takeaways: "Takeaways (one per line)",
   eligibility: "Who can take part",
   status: "Availability",
   location: "District, venue or online format",
@@ -100,7 +102,7 @@ function field(key, p, id) {
         )
         .join("") +
       "</select>";
-  else if (["description", "results", "eligibility"].includes(key))
+  else if (["description", "activities", "takeaways", "results", "eligibility"].includes(key))
     control =
       "<textarea" +
       attrs +

@@ -116,7 +116,7 @@ function htmlPage(path, env, body, title, description, noindex, status = 200) {
     });
   }
   return new Response(
-    `<!doctype html><html lang="en-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"><link rel="canonical" href="${esc(url)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_MY"><meta property="og:site_name" content="KITA SABAH"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${origin}/brand/hero.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/site.css">${path === "/" ? '<link rel="stylesheet" href="/calendar.css"><script type="module" src="/calendar.js"></script>' : ""}${path !== "/" ? '<link rel="stylesheet" href="/interiors.css">' : ""}<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script><script type="module" src="/ui.js"></script></head><body>${header(path)}<main id="main" tabindex="-1">${body}</main>${footer()}</body></html>`,
+    `<!doctype html><html lang="en-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(t)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large"}"><link rel="canonical" href="${esc(url)}"><meta property="og:type" content="website"><meta property="og:locale" content="en_MY"><meta property="og:site_name" content="KITA SABAH"><meta property="og:title" content="${esc(t)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${origin}/brand/hero.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png"><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/site.css">${body.includes('id="programme-calendar"') ? '<link rel="stylesheet" href="/calendar.css"><script type="module" src="/calendar.js"></script>' : ""}${path !== "/" ? '<link rel="stylesheet" href="/interiors.css">' : ""}<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script><script type="module" src="/ui.js"></script></head><body>${header(path)}<main id="main" tabindex="-1">${body}</main>${footer()}</body></html>`,
     {
       status,
       headers: {
@@ -255,10 +255,17 @@ export default {
       live.relatedHtml = listing(related, new URLSearchParams());
     let body =
       path === "/"
-        ? home() + calendar(programmes, u.searchParams)
+        ? home() + calendar(programmes, u.searchParams, new Date(), { path })
         : detail
           ? programmePage(detail)
           : renderInterior(path, u.searchParams, live);
+    // Sample detail variants live at /programmes/?preview=1&example=…;
+    // add the calendar only after a valid directory or detail body exists.
+    if (body && (path === "/programmes/" || detail || path === example))
+      body += calendar(programmes, u.searchParams, new Date(), {
+        path,
+        programmeDate: detail?.calendarDate || "",
+      });
     const missing = !body || path === "/404/";
     if (missing) {
       path = "/404/";

@@ -147,10 +147,29 @@ const esc = (s) =>
         c
       ],
   );
-const leadPhotos = new Set([
-  "about", "children", "contact", "directory", "innovation", "partner",
-  "pillars", "research", "serve", "women", "workshop", "youth",
-]);
+const photoSizes = {
+  about: [779, 315],
+  children: [762, 424],
+  contact: [836, 322],
+  directory: [751, 254],
+  innovation: [728, 311],
+  partner: [832, 354],
+  pillars: [888, 323],
+  privacy: [378, 322],
+  research: [774, 486],
+  row0: [529, 165],
+  row1: [529, 176],
+  row2: [529, 170],
+  row3: [529, 182],
+  row4: [529, 188],
+  sample0: [202, 80],
+  sample1: [202, 80],
+  sample2: [202, 78],
+  serve: [698, 260],
+  women: [774, 412],
+  workshop: [779, 260],
+  youth: [796, 412],
+};
 const extraWidePhotos = new Set(["about", "serve", "pillars", "workshop"]);
 
 function img(file, alt = "", cls = "") {
@@ -159,17 +178,25 @@ function img(file, alt = "", cls = "") {
     return `<img ${attrs} src="/art/${file}.svg">`;
   }
 
+  const dimensions = photoSizes[file];
+  if (!dimensions) return `<img ${attrs} src="/art/${file}.webp">`;
+
+  const [width, height] = dimensions;
   const sample = /^sample\d$/.test(file);
   const row = /^row\d$/.test(file);
   const supporting = file === "privacy" || sample || row;
-  if (!supporting && !leadPhotos.has(file)) return `<img ${attrs} src="/art/${file}.webp">`;
-
   const widths = supporting ? [360, 720, 1200] : [480, 960, 1600];
   if (extraWidePhotos.has(file)) widths.push(1920);
-  const sizes = sample ? "(max-width: 600px) 92vw, 22vw" : supporting ? "(max-width: 800px) 92vw, 34vw" : "(max-width: 800px) 92vw, 57vw";
-  const srcset = widths.map((width) => `/art/${file}-${width}.webp ${width}w`).join(", ");
+  const sizes = sample
+    ? "(max-width: 600px) 92vw, 22vw"
+    : supporting
+      ? "(max-width: 800px) 92vw, 34vw"
+      : "(max-width: 800px) 92vw, 57vw";
+  const srcset = widths
+    .map((candidate) => `/art/${file}-${candidate}.webp ${candidate}w`)
+    .join(", ");
   const loading = supporting || file === "serve" ? ' loading="lazy"' : "";
-  return `<img ${attrs} src="/art/${file}-${widths[1]}.webp" srcset="${srcset}" sizes="${sizes}"${loading}>`;
+  return `<img ${attrs} src="/art/${file}-${widths[1]}.webp" srcset="${srcset}" sizes="${sizes}" width="${width}" height="${height}"${loading}>`;
 }
 const button = (label, url, outline = false) =>
   `<a class="btn${outline ? " outline" : ""}" href="${esc(url)}">${esc(label)} <span aria-hidden="true">→</span></a>`;
@@ -294,9 +321,30 @@ function sampleRow(sample) {
 }
 function sampleDetail(index) {
   const [name, pillar, audience, photo] = samples[index];
+  const career = index === 1;
+  const overview = career
+    ? "Use two fictional role descriptions to explore a realistic next move into work. Compare what each role asks you to do with experience you have gained at school, at home, in paid work or through community activities."
+    : "Use a sample neighbourhood order to follow a small business from an initial customer question through pricing, delivery and payment. Practise keeping records that show what you promised, what the order costs and whether it has been paid.";
+  const activities = career ? [
+    "Highlight the tasks, working hours and entry requirements in each role. Separate details you know from questions for the employer.",
+    "Match two tasks to examples from your own experience and identify one skill you would like to practise or develop through training.",
+    "Compare the roles against your travel, time and learning preferences. Prepare a specific next action and a question for a careers adviser or employer.",
+  ] : [
+    "Turn a customer’s request into a simple order listing the item, quantity, delivery arrangement and agreed price.",
+    "Calculate the material and packaging cost for the order, then check how a quantity change affects the amount left to cover time and other expenses.",
+    "Record the order, payment and delivery in a small ledger. Reconcile the totals and draft a clear follow-up for an outstanding payment.",
+  ];
+  const takeaways = career ? [
+    "A two-role comparison sheet showing the evidence you already have and the information you still need.",
+    "A first-week action plan and a prepared enquiry about your preferred next step.",
+  ] : [
+    "An order form and a reusable income-and-expense record for a small trading activity.",
+    "A worked pricing example and a check for completing or following up an order.",
+  ];
+  const learningList = (items) => "<ul>" + items.map((item) => "<li>" + esc(item) + "</li>").join("") + "</ul>";
   return (
     crumb(name, ["Programmes", "/programmes/?preview=1"]) +
-    `<div class="idetail"><section><span class="itag">Illustrative programme · Example details only</span><h1>${name}</h1>${img(photo, "", "iphoto")}<h2>Programme overview</h2><p>${index === 1 ? "Explore career options and prepare for a next step into work." : "Explore practical skills for starting or growing a small business."}</p><div class="ifocus"><h2>Who can take part</h2><p>${audience}. Specific eligibility is to be confirmed.</p></div></section><aside class="idetails"><h2>Programme details</h2><dl>${[
+    `<div class="idetail"><section><span class="itag">Illustrative programme · Example details only</span><h1>${name}</h1>${img(photo, "", "iphoto")}<h2>Programme overview</h2><p>${overview}</p><h2>What you’ll practise</h2>${learningList(activities)}<h2>What you’ll take away</h2>${learningList(takeaways)}<div class="ifocus"><h2>Who can take part</h2><p>${audience}. Specific eligibility is to be confirmed.</p></div></section><aside class="idetails"><h2>Programme details</h2><dl>${[
       ["Pillar", pillars[pillar][0]],
       ["Audience", audience],
       ["Format", index === 1 ? "Online" : "Community venue"],
@@ -357,7 +405,7 @@ function detail() {
   const name = "Digital skills workshop";
   return (
     crumb(name, ["Programmes", "/programmes/"]) +
-    `<div class="idetail"><section><span class="itag">Illustrative programme · Example details only</span><h1>${name}</h1><p>A hands-on workshop to practise everyday digital skills for learning, work and community life.</p>${img("workshop", "", "iphoto")}<h2>Programme overview</h2><p>A practical, hands-on workshop exploring common digital tools for communication and learning.</p><div class="ifocus"><h2>Who can take part</h2><p>Adult learners looking to build confidence with everyday digital tools. Specific eligibility is to be confirmed.</p></div></section><aside class="idetails"><h2>Programme details</h2><dl>${[
+    `<div class="idetail"><section><span class="itag">Illustrative programme · Example details only</span><h1>${name}</h1><p>A hands-on workshop to practise everyday digital skills for learning, work and community life.</p>${img("workshop", "", "iphoto")}<h2>Programme overview</h2><p>Follow a fictional community workshop notice from finding the announcement to sending a clear reply. Practise moving between a browser, downloaded files and email, using sample details so you can try each step at your own pace.</p><h2>What you’ll practise</h2><ul><li>Read two sample announcements and check the organiser, date and reply address before choosing the relevant one.</li><li>Save the workshop information in a named folder, rename the file so it is easy to find and open it again from the folder.</li><li>Compose a short reply with a clear subject, attach the correct sample file and check the recipient and attachment before sending.</li></ul><h2>What you’ll take away</h2><ul><li>A worked example of an organised folder and an enquiry email you can adapt for learning or work.</li><li>A personal checklist for finding a downloaded document, checking a source and reviewing a message before sharing it.</li></ul><div class="ifocus"><h2>Who can take part</h2><p>Adult learners looking to build confidence with everyday digital tools. Specific eligibility is to be confirmed.</p></div></section><aside class="idetails"><h2>Programme details</h2><dl>${[
       ["Pillar", pillars[4][0]],
       ["Audience", "Adult learners"],
       ["Location", "To be confirmed"],

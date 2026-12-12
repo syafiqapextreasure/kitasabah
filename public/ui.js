@@ -1,3 +1,41 @@
+function setImageState(image) {
+  image.dataset.imageState = image.complete
+    ? image.naturalWidth > 0
+      ? "loaded"
+      : "error"
+    : "loading";
+}
+
+for (const image of document.images) {
+  image.addEventListener("load", () => setImageState(image));
+  image.addEventListener("error", () => setImageState(image));
+  setImageState(image);
+}
+
+function capitalizeOptions(root) {
+  for (const option of root.querySelectorAll("select option")) {
+    option.label = option.label.replace(
+      /(^|[\s(/-])(\p{Ll})/gu,
+      (_, lead, first) => lead + first.toLocaleUpperCase("en-MY"),
+    );
+  }
+}
+
+capitalizeOptions(document);
+
+// The calendar can replace its own markup without navigating to a new page.
+const calendarParent = document.getElementById("programme-calendar")?.parentElement;
+if (calendarParent) {
+  const observer = new MutationObserver((changes) => {
+    for (const change of changes) {
+      for (const node of change.addedNodes) {
+        if (node.id === "programme-calendar") capitalizeOptions(node);
+      }
+    }
+  });
+  observer.observe(calendarParent, { childList: true });
+}
+
 const menu = document.querySelector("[data-menu]");
 if (menu) {
   const nav = document.getElementById(menu.getAttribute("aria-controls"));

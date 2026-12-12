@@ -1,5 +1,22 @@
 import { DurableObject } from "cloudflare:workers";
-import { plan2027 } from "./plan-2027.mjs";
+import { originalPlan2027, plan2027 } from "./plan-2027.mjs";
+
+// Drafts and published snapshots can differ. Upgrade only a snapshot that
+// still matches the original plan and keep any additional application fields.
+function upgradeSnapshot(value, original, expanded) {
+  if (value === null) return null;
+  const record = JSON.parse(value);
+  if (
+    Object.entries(original).some(([key, expected]) => record[key] !== expected) ||
+    record.activities || record.takeaways
+  ) return value;
+  return JSON.stringify({
+    ...record,
+    description: expanded.description,
+    activities: expanded.activities,
+    takeaways: expanded.takeaways,
+  });
+}
 
 export class CommunityOffice extends DurableObject {
   constructor(ctx, env) {
@@ -14,22 +31,39 @@ export class CommunityOffice extends DurableObject {
     this.db.exec(
       "CREATE TABLE IF NOT EXISTS applied_plans (name TEXT PRIMARY KEY)",
     );
-    if (
-      !this.db
-        .exec("SELECT name FROM applied_plans WHERE name='2027-v1'")
-        .toArray().length
-    ) {
+    const applied = new Set(
+      this.db.exec("SELECT name FROM applied_plans").toArray().map((row) => row.name),
+    );
+    if (!applied.has("2027-curriculum-v2")) {
       ctx.storage.transactionSync(() => {
-        for (const record of plan2027) {
-          const value = JSON.stringify(record);
-          this.db.exec(
-            "INSERT OR IGNORE INTO documents(id,draft,published,version) VALUES(?,?,?,1)",
-            record.id,
-            value,
-            value,
-          );
+        if (!applied.has("2027-v1")) {
+          for (const record of plan2027) {
+            const value = JSON.stringify(record);
+            this.db.exec(
+              "INSERT OR IGNORE INTO documents(id,draft,published,version) VALUES(?,?,?,1)",
+              record.id, value, value,
+            );
+          }
+          this.db.exec("INSERT INTO applied_plans VALUES('2027-v1')");
+        } else {
+          const originals = new Map(originalPlan2027.map((record) => [record.id, record]));
+          for (const expanded of plan2027) {
+            const row = this.db.exec(
+              "SELECT draft,published FROM documents WHERE id=?", expanded.id,
+            ).toArray()[0];
+            if (!row) continue;
+            const original = originals.get(expanded.id);
+            const draft = upgradeSnapshot(row.draft, original, expanded);
+            const published = upgradeSnapshot(row.published, original, expanded);
+            if (draft !== row.draft || published !== row.published) {
+              this.db.exec(
+                "UPDATE documents SET draft=?,published=?,version=version+1 WHERE id=?",
+                draft, published, expanded.id,
+              );
+            }
+          }
         }
-        this.db.exec("INSERT INTO applied_plans VALUES('2027-v1')");
+        this.db.exec("INSERT INTO applied_plans VALUES('2027-curriculum-v2')");
       });
     }
   }

@@ -31,6 +31,44 @@ select {
 img {
   max-width: 100%;
 }
+
+/* Keep the requested visual capitalization independent of form values. */
+:where(h1, h2, h3, h4, h5, h6, nav, button, summary, label, legend, select, option),
+:where(.btn, .home-button, .action, .itag, .action-audience, .home-pillar-list strong, .home-hero-content > p) {
+  text-transform: capitalize;
+}
+
+:where(input:not([type="submit"]), textarea) {
+  text-transform: none;
+}
+
+img[srcset]:not([data-image-state]),
+img[data-image-state="loading"] {
+  background-color: var(--image-placeholder, #edf4f2);
+}
+
+img[data-image-state="loading"] {
+  background-image: linear-gradient(
+    105deg,
+    transparent 24%,
+    var(--image-shimmer, #ffffffa0) 49%,
+    transparent 74%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  img[data-image-state="loading"] {
+    animation: image-loading 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes image-loading {
+  to {
+    background-position: -90% 0;
+  }
+}
 a {
   color: inherit;
 }

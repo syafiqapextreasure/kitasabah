@@ -113,7 +113,7 @@
 .ihero > div {
   align-self: center;
   padding-bottom: 36px;
-  background: url("/art/landscape.webp") left bottom / 100% 40px no-repeat;
+  background: url("/art/landscape.webp") left bottom / auto 36px no-repeat;
 }
 
 .ihero > img {
@@ -650,7 +650,7 @@
   }
   .ihero > div {
     padding-bottom: 22px;
-    background-size: 100% 25px;
+    background-size: auto 25px;
   }
   .ithree {
     gap: 8px;
@@ -871,7 +871,7 @@
   pointer-events: none;
   background:
     url("/art/fronds.webp") right bottom/auto 84% no-repeat,
-    url("/art/ridge.webp") left bottom/48% 18% repeat-x;
+    url("/art/ridge.webp") left bottom / auto clamp(18px, 3vw, 46px) repeat-x;
   mix-blend-mode: lighten;
 }
 
@@ -943,7 +943,7 @@
   .icall:not(.ilight)::after {
     background-size:
       auto 45%,
-      60% 9%;
+      auto 18px;
   }
   .idetails .btn {
     min-width: 0;
@@ -1005,7 +1005,7 @@
 }
 
 .ip-about .icall.ilight {
-  background: white url("/art/landscape.webp") bottom center / 100% 35px
+  background: white url("/art/landscape.webp") bottom center / auto 35px
     no-repeat;
   padding-bottom: 40px;
 }
@@ -1309,6 +1309,33 @@
   font-weight: 750;
   font-size: 0.87rem;
 }
+
+.programme-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.office-results .programme-photo {
+  aspect-ratio: 16 / 10;
+  margin-bottom: .3rem;
+}
+
+.public-programme .programme-photo {
+  aspect-ratio: 3 / 2;
+  margin-bottom: 1.25rem;
+}
+
+.programme-learning {
+  margin: .7rem 0 1.4rem;
+  padding-inline-start: 1.35em;
+  max-width: 72ch;
+}
+
+.programme-learning li + li { margin-top: .45em; }
+.programme-learning li::marker { color: #4b680d; }
 
 .office-results article h3 {
   line-height: 1.2;
