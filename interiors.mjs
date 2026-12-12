@@ -287,13 +287,19 @@ function about() {
   ];
   return (
     crumb("About Us") +
-    `<h1>About KITA SABAH</h1><div class="iabout-intro">${img("about", "Community members in conversation", "iphoto")}<p>A community-driven NGO connecting Sabahans to knowledge, technology, education and economic opportunity.</p></div><div class="itwo"><article class="icall"><div><h2>Our purpose</h2><p>Strengthen people, knowledge, opportunity and innovation for Sabah communities.</p></div></article><article class="ifocus"><h2>Our vision</h2><p>To build an inclusive, knowledgeable, technologically capable and economically resilient Sabah society.</p></article></div><div class="itwo imission"><section><h2>Our mission</h2><ul>${missions.map((m, i) => "<li>" + img("mission" + i) + m + "</li>").join("")}</ul></section><section>${img("serve", "Participants working together", "iphoto")}<div class="ifocus"><h2>Who we serve</h2><ul>${audiences.map((x, i) => "<li>" + img("audience" + i) + x + "</li>").join("")}</ul></div></section></div><section class="icall iapproach"><h2>Our approach</h2>${["Knowledge", "Technology", "Aspiration"].map((a, i) => `<a href="${pillarPath(pillars[[0, 1, 2][i]])}">${img("approach" + i)}<strong>${a}</strong><span>${["Education and lifelong learning", "Digital skills for everyday life", "Confidence to shape a better future"][i]}</span></a>`).join("")}</section>` +
-    panel(
-      "A commitment to collaboration and measurable community impact.",
-      "",
-      button("Explore our pillars", "/pillars/"),
-      true,
-    )
+    `<h1>About KITA SABAH</h1><div class="iabout-intro">${img("about", "Community members in conversation", "iphoto")}<p>A community-driven NGO connecting Sabahans to knowledge, technology, education and economic opportunity.</p></div><div class="itwo"><article class="icall"><div><h2>Our purpose</h2><p>Strengthen people, knowledge, opportunity and innovation for Sabah communities.</p></div></article><article class="ifocus"><h2>Our vision</h2><p>To build an inclusive, knowledgeable, technologically capable and economically resilient Sabah society.</p></article></div><section class="about-mission" aria-labelledby="mission-heading">
+      <div class="about-mission-photo">${img("serve", "Participants working together", "iphoto")}<h2 id="mission-heading">Our mission</h2></div>
+      <ul>${missions.map((m, i) => `<li>${img("mission" + i)}<span>${esc(m)}</span></li>`).join("")}</ul>
+    </section>
+    <section class="about-audiences" aria-labelledby="audiences-heading">
+      <h2 id="audiences-heading">Who we serve</h2>
+      <ul>${audiences.map((a, i) => `<li>${img("audience" + i)}<span>${esc(a)}</span></li>`).join("")}</ul>
+    </section><section class="icall iapproach"><h2>Our approach</h2>${["Knowledge", "Technology", "Aspiration"].map((a, i) => `<a href="${pillarPath(pillars[[0, 1, 2][i]])}">${img("approach" + i)}<strong>${a}</strong><span>${["Education and lifelong learning", "Digital skills for everyday life", "Confidence to shape a better future"][i]}</span></a>`).join("")}</section>` +
+    `<section class="about-commitment" aria-labelledby="commitment-heading">
+      <div><h2 id="commitment-heading">A commitment to collaboration and measurable community impact.</h2>
+      ${button("Explore our pillars", "/pillars/")}</div>
+      <div class="about-panorama" aria-hidden="true"></div>
+    </section>`
   );
 }
 

@@ -291,32 +291,146 @@
   line-height: 1.2;
 }
 
-.imission ul {
+.about-mission {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  border: 1px solid #c9e0d9;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #f6fbf8;
+}
+.about-mission-photo {
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  position: relative;
+  background-color: #175051;
+}
+.about-mission-photo .iphoto {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  object-position: 51% 44%;
+  z-index: -2;
+}
+.about-mission-photo::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #002b32ed, #002b325c 32%, transparent 61%);
+  content: "";
+}
+.about-mission-photo h2 {
+  color: white;
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+.about-mission-photo h2::before,
+.about-audiences h2::before,
+.about-commitment h2::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 4px;
+  background-color: #82b724;
+  margin-bottom: .42em;
+}
+.about-mission ul, .about-audiences ul {
+  display: grid;
   list-style: none;
   padding: 0;
 }
-
-.imission li {
+.about-mission ul {
+  padding: .45rem clamp(1rem, 2.6vw, 2.8rem);
+}
+.about-mission li, .about-audiences li {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 10px;
-  border-bottom: 1px solid #d8e8e5;
-  font-weight: 600;
+  gap: .9rem;
+  line-height: 1.4;
+  font-weight: 650;
 }
-
-.imission li img {
-  width: 50px;
+.about-mission li {
+  padding: .82em 0;
+  font-size: clamp(1rem, 1.4vw, 1.28rem);
+}
+.about-mission li + li { border-top: 1px solid #cddfd8; }
+.about-mission li img, .about-audiences li img {
+  flex: none;
+  width: 2.7em;
+  height: auto;
+  object-fit: contain;
   mix-blend-mode: multiply;
 }
-
-.imission section:nth-child(2) > .iphoto {
-  height: auto;
-}
-
-.imission .ifocus ul {
+.about-audiences {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 2.6fr);
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.6rem);
+  padding: clamp(1.2rem, 2.3vw, 2.35rem);
+  border-radius: 1rem;
+  background-color: #e5f4f0;
+}
+.about-audiences h2 { font-size: clamp(1.6rem, 2.8vw, 2.65rem); }
+.about-audiences ul {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .65rem 1.15rem;
+}
+.about-audiences li { font-size: 1rem; gap: .6rem; }
+.about-audiences li img { width: 2.35em; }
+.about-commitment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #c3ddd1;
+  background: linear-gradient(110deg, #f6f9e9, #dceee4 68%, #c6e5de);
+}
+.about-commitment > div:first-child {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.3rem, 2.9vw, 3rem);
+}
+.about-commitment h2 {
+  max-width: 26ch;
+  font-size: clamp(1.55rem, 2.6vw, 2.9rem);
+  line-height: 1.12;
+}
+.about-commitment .btn { margin-top: 1em; }
+.about-panorama {
+  position: relative;
+  margin-left: -12%;
+  background: url("/art/landscape.webp") center 68% / auto 90% no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 14%);
+}
+@media (max-width: 1030px) {
+  .about-audiences { grid-template-columns: 1fr; }
+}
+@media (max-width: 839px) {
+  .about-mission { grid-template-columns: 1fr; }
+  .about-mission-photo { aspect-ratio: 3.2; }
+  .about-mission-photo .iphoto { border-radius: 0; }
+  .about-commitment { grid-template-columns: 1.3fr 1fr; }
+}
+@media (max-width: 600px) {
+  .about-mission-photo { aspect-ratio: 2.25; }
+  .about-audiences ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .about-audiences li { align-items: flex-start; font-size: 1rem; }
+  .about-audiences li img { width: 1.9em; }
+  .about-commitment { grid-template-columns: minmax(0,1fr); }
+  .about-commitment > div:first-child { padding-bottom: 0; }
+  .about-panorama {
+    height: clamp(70px, 20vw, 112px);
+    margin-left: 0;
+    background-position: center bottom;
+    background-size: cover;
+    mask-image: none;
+  }
+}
+@media (max-width: 420px) {
+  .about-audiences ul { grid-template-columns: 1fr; }
+  .about-audiences li { align-items: center; }
 }
 
 .iapproach a {
@@ -755,9 +869,6 @@
   .irow img {
     align-self: stretch;
   }
-  .imission ul {
-    margin-top: 0.5em;
-  }
   .iapproach a {
     text-align: left;
   }
@@ -893,10 +1004,6 @@
   margin-bottom: 1.25rem;
 }
 
-.ip-about .imission .ifocus li {
-  font-size: 0.93rem;
-}
-
 .iempty {
   background-size: min(65%, 600px) auto;
   background-position: center 8px;
@@ -949,7 +1056,6 @@
 }
 
 .ip-about > h1:after,
-.ip-about .imission > section > h2:after,
 .ip-about .itwo h2:after,
 .ip-partner > h2:after,
 .ip-privacy > h1:after,
@@ -966,16 +1072,6 @@
   padding: 0 0 clamp(50px, 6vw, 90px) clamp(15px, 2vw, 30px);
   background: url("/art/landscape.webp") center bottom / 100% auto no-repeat;
   border-left: 1px solid #97b3af;
-}
-
-.imission .ifocus li {
-  align-items: center;
-  line-height: 1.23;
-}
-
-.imission .ifocus li img {
-  width: clamp(32px, 5vw, 70px);
-  border-radius: 5px;
 }
 
 .ip-about .iapproach a {
@@ -1000,18 +1096,6 @@
 
 .ip-about .iapproach a strong {
   font-size: 1.3rem;
-}
-
-.ip-about .icall.ilight {
-  background: white url("/art/landscape.webp") bottom center / auto 35px
-    no-repeat;
-  padding-bottom: 40px;
-}
-
-.ip-about .icall.ilight h2 {
-  font-size: clamp(1.3rem, 2.4vw, 2.15rem);
-  padding-left: clamp(44px, 7vw, 95px);
-  background: url("/art/leaves.svg") left center / auto 60% no-repeat;
 }
 
 .icontact aside h3 {
@@ -1142,13 +1226,6 @@
   .ip-about .iapproach a {
     text-align: center;
     padding: 6px;
-  }
-  .imission .ifocus li {
-    gap: 5px;
-    padding: 6px 0;
-  }
-  .imission .ifocus li img {
-    width: 26px;
   }
   .isample {
     grid-template-columns: 30% 1fr;
