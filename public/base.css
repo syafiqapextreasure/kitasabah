@@ -1,0 +1,132 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: clamp(100%, calc(72% + 0.48vw), 155%);
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  color: #082d36;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+img {
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #0083a2;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.office {
+  width: min(88%, 68rem);
+  margin: 2rem auto 3rem;
+}
+.office label {
+  display: block;
+  font-weight: 650;
+}
+.office :is(input, textarea, select) {
+  width: 100%;
+  border: 1px solid #789995;
+  border-radius: 0.3rem;
+  padding: 0.62rem;
+}
+.office :is(button, .action) {
+  display: inline-block;
+  background: #005361;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+.office form,
+.office article {
+  padding: 1.25rem;
+  background: #f0f8f7;
+  border-radius: 0.55rem;
+  margin: 1rem 0;
+}
+.office-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 0.7rem 1rem;
+}
+.office dd {
+  margin: 0 0 0.5rem;
+}
+.office dt {
+  font-weight: 700;
+}
+.office pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.office .error {
+  color: #8b2b27;
+}
+::view-transition-old(root) {
+  animation-duration: 120ms;
+}
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    background-attachment: scroll !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}

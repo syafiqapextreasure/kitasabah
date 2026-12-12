@@ -1,0 +1,1288 @@
+.interior {
+  --ink: #073d47;
+  --teal: #005258;
+  --mint: #e1f5f3;
+  --lime: #78a900;
+  color: var(--ink);
+  max-width: 1440px;
+  margin: auto;
+  padding: clamp(16px, 2.3vw, 34px) clamp(20px, 4.2vw, 64px);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.36;
+}
+
+.interior * {
+  box-sizing: border-box;
+}
+
+.interior > * + * {
+  margin-top: clamp(18px, 2.2vw, 32px);
+}
+
+.interior img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.interior :is(h1, h2, h3, p, ul, dl) {
+  margin: 0;
+}
+
+.interior h1,
+.interior h2,
+.interior h3 {
+  color: inherit;
+  line-height: 1.04;
+  letter-spacing: -0.037em;
+}
+
+.interior h1 {
+  font-size: clamp(2.25rem, 5.25vw, 4.75rem);
+  font-weight: 800;
+}
+
+.interior h2 {
+  font-size: clamp(1.55rem, 3.6vw, 3.25rem);
+  font-weight: 750;
+}
+
+.interior h3 {
+  font-size: clamp(1.05rem, 2vw, 1.65rem);
+}
+
+.interior p {
+  font-size: clamp(1rem, 1.55vw, 1.35rem);
+  line-height: 1.42;
+}
+
+.interior :is(h1, h2, h3) + p {
+  margin-top: 0.52em;
+}
+
+.interior a:not(.btn) {
+  color: inherit;
+}
+
+.interior .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  text-align: center;
+  min-height: 44px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.interior :is(.btn, button, select, input, textarea):focus-visible,
+.interior a:focus-visible {
+  outline: 3px solid #df8500;
+  outline-offset: 3px;
+}
+
+.interior .icrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  flex-wrap: wrap;
+  color: #224348;
+  font-size: clamp(0.85rem, 1.18vw, 1.03rem);
+  font-weight: 600;
+  margin: 0 0 22px;
+}
+
+.icrumb a {
+  color: #416900 !important;
+}
+
+.interior .iphoto {
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(9px, 1.7vw, 24px);
+}
+
+.ihero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: clamp(15px, 2vw, 32px);
+  min-height: clamp(235px, 27vw, 390px);
+}
+
+.ihero > div {
+  align-self: center;
+  padding-bottom: 36px;
+  background: url("/art/landscape.webp") left bottom / 100% 40px no-repeat;
+}
+
+.ihero > img {
+  min-height: 0;
+  align-self: stretch;
+  max-height: 440px;
+}
+
+.interior .ihero h1:after,
+.interior .ifocus > h2:after,
+.interior .irelated h2:after,
+.iprogramme h1:after,
+.interior .imissing h1:after,
+.interior .icontact h2:after,
+.interior .ipartner + h2:after {
+  content: "";
+  display: block;
+  width: clamp(48px, 5vw, 74px);
+  height: 5px;
+  margin-top: 12px;
+  background: #80b411;
+}
+
+.itag {
+  display: inline-block;
+  border-radius: 8px;
+  background: #689500;
+  color: white;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.35vw, 1.18rem);
+  padding: 4px 15px;
+  margin-bottom: 12px;
+}
+
+.ifocus,
+.ilight {
+  background: linear-gradient(115deg, #e4f5f4, #d5f2ef);
+  border-radius: 14px;
+  padding: clamp(20px, 3vw, 42px);
+}
+
+.ifocus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+}
+
+.ifocus-grid article,
+.ithree article {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 30px);
+  padding: clamp(10px, 1.5vw, 20px) clamp(8px, 1.5vw, 24px);
+}
+
+.ifocus-grid article:nth-child(even) {
+  border-left: 1px solid #abd8d4;
+}
+
+.ifocus-grid article:nth-child(n + 3) {
+  border-top: 1px solid #abd8d4;
+}
+
+.ifocus-grid img,
+.ithree img {
+  width: clamp(50px, 8vw, 112px);
+  height: auto;
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+
+.ifocus-grid p,
+.ithree p {
+  font-size: clamp(0.94rem, 1.3vw, 1.16rem);
+}
+
+.irelated,
+.icall,
+.iactions,
+.isend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2.5vw, 36px);
+}
+
+.irelated {
+  padding: clamp(8px, 1vw, 17px) clamp(0px, 2vw, 30px);
+}
+
+.icall {
+  border-radius: 12px;
+  background: linear-gradient(115deg, #006269, #00454b);
+  color: white;
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.icall h2,
+.icall p {
+  color: inherit;
+}
+
+.icall.ilight {
+  color: var(--ink);
+  background: linear-gradient(115deg, #d8f3f1, #e5f4ef);
+}
+
+.iactions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.icall .iactions {
+  flex-shrink: 0;
+  max-width: 52%;
+}
+
+.irows {
+  display: grid;
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.irow {
+  display: grid;
+  grid-template-columns: 40% 1fr auto;
+  gap: clamp(15px, 2.6vw, 38px);
+  align-items: center;
+  text-decoration: none;
+  border: 1px solid #cddfdf;
+  border-radius: 14px;
+  overflow: hidden;
+  padding-right: 2.3%;
+  min-height: 110px;
+}
+
+.irow:nth-child(even) {
+  background: #e1f4f2;
+}
+
+.irow img {
+  width: 100%;
+  height: 100%;
+  max-height: 200px;
+}
+
+.irow h2 {
+  font-size: clamp(1.25rem, 2.9vw, 2.55rem);
+}
+
+.irow > span {
+  font-size: 1.8rem;
+}
+
+.irow:hover h2 {
+  text-decoration: underline;
+}
+
+.itwo,
+.iabout-intro,
+.idetail,
+.icontact,
+.iprivacy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(15px, 2.3vw, 34px);
+}
+
+.iabout-intro {
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+}
+
+.iabout-intro p {
+  font-size: clamp(1.35rem, 2.5vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.imission ul {
+  list-style: none;
+  padding: 0;
+}
+
+.imission li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border-bottom: 1px solid #d8e8e5;
+  font-weight: 600;
+}
+
+.imission li img {
+  width: 50px;
+  mix-blend-mode: multiply;
+}
+
+.imission section:nth-child(2) > .iphoto {
+  height: auto;
+}
+
+.imission .ifocus ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.iapproach a {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+  padding: 6px 18px;
+  border-left: 1px solid #7da4a5;
+  color: white;
+}
+
+.iapproach a span {
+  font-size: 0.95rem;
+}
+
+.ifilters {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(12px, 2vw, 30px);
+  padding: clamp(18px, 2.8vw, 40px);
+  border: 1px solid #d0e0df;
+  box-shadow: 0 4px 12px #003c4810;
+  border-radius: 14px;
+}
+
+.ifilters label,
+.icontact form > label {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+
+.ifilters label {
+  flex: 1;
+  min-width: 0;
+}
+
+.interior :is(select, input:not([type="radio"]), textarea) {
+  border: 1px solid #75989e;
+  background: #fff;
+  border-radius: 5px;
+  padding: 10px;
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  min-height: 42px;
+}
+
+.ifilters > a {
+  align-self: center;
+  font-weight: 600;
+}
+
+.iempty,
+.imissing {
+  text-align: center;
+  background: url("/art/landscape.webp") center top / min(70%, 720px) auto
+    no-repeat;
+  padding: clamp(70px, 9vw, 130px) 15px 15px;
+}
+
+.iempty .btn,
+.imissing .iactions {
+  margin-top: 20px;
+}
+
+.isample {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #c9d8d9;
+}
+
+.isample img {
+  width: 17%;
+  border-radius: 8px;
+}
+
+.isample .btn {
+  margin-left: auto;
+}
+
+.interior small {
+  font-size: 0.88rem;
+}
+
+.idetail {
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+}
+
+.idetail section > * + *,
+.idetails > * + * {
+  margin-top: 18px;
+}
+
+.idetail .iphoto {
+  height: auto;
+}
+
+.idetails,
+.icontact form {
+  padding: clamp(16px, 2.6vw, 38px);
+  border: 1px solid #d2e3e3;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px #003c480d;
+}
+
+.idetails dl > div {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #d7e4e4;
+}
+
+.idetails dt {
+  font-weight: bold;
+}
+
+.idetails dd {
+  margin: 0;
+}
+
+.idetails .btn {
+  display: flex;
+  margin-top: 10px;
+}
+
+.ipartner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  background: #004b50;
+  color: white;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.ipartner > div {
+  padding: clamp(22px, 4vw, 58px);
+}
+
+.ipartner img {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.ipartner .btn {
+  margin-top: 18px;
+}
+
+.ithree {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.ithree article {
+  background: #e2f4f2;
+  border-radius: 12px;
+}
+
+.ithree.plain article {
+  background: transparent;
+}
+
+.ithree img {
+  width: 24%;
+}
+
+.icontact {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.icontact form > *,
+.icontact aside > * {
+  margin-bottom: 17px;
+}
+
+.icontact fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.icontact legend {
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+
+.itopics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.itopics label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  border: 1px solid #9cb6b7;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.itopics label:has(:checked) {
+  background: #edf7d9;
+  border-color: #75a20f;
+}
+
+.itopics input {
+  accent-color: #638a00;
+}
+
+.icontact textarea {
+  resize: vertical;
+}
+
+.icontact .isend p {
+  font-size: 0.9rem;
+}
+
+.icontact .isend .btn {
+  white-space: nowrap;
+}
+
+.icontact aside h3 {
+  margin-top: 22px;
+}
+
+.icontact aside img {
+  width: 100%;
+  mix-blend-mode: multiply;
+  margin-top: 40px;
+}
+
+.interior [data-feedback]:empty {
+  display: none;
+}
+
+.interior button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.iprivacy {
+  grid-template-columns: 0.65fr 1.35fr;
+  align-items: start;
+}
+
+.iprivacy nav a {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid #bfdbd9;
+  font-weight: 600;
+}
+
+.iprivacy aside img {
+  height: auto;
+  margin-top: 15px;
+}
+
+.iprivacy section {
+  padding: 15px 4px 22px;
+  border-bottom: 1px solid #c4dada;
+  scroll-margin-top: 100px;
+}
+
+.iprivacy section h2,
+.iprivacy aside h2 {
+  font-size: clamp(1.35rem, 2.35vw, 2rem);
+}
+
+.iprivacy section:last-child {
+  background: #dff4f1;
+  border: 0;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.iprivacy .btn {
+  margin-top: 14px;
+}
+
+.imissing {
+  min-height: min(68vh, 720px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background-position: center bottom;
+  background-size: 100% auto;
+  padding: 20px 15px clamp(130px, 15vw, 220px);
+}
+
+.imissing > img {
+  width: 95px;
+}
+
+.imissing strong {
+  font-size: clamp(3rem, 7.8vw, 7rem);
+  line-height: 1;
+}
+
+.imissing .iactions {
+  justify-content: center;
+}
+
+.interior .imissing h1:after {
+  margin-inline: auto;
+}
+
+.imissing > a {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .interior {
+    padding-inline: 4%;
+  }
+  .ihero {
+    min-height: 220px;
+  }
+  .ihero > div {
+    padding-bottom: 22px;
+    background-size: 100% 25px;
+  }
+  .ithree {
+    gap: 8px;
+  }
+  .ithree article {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ithree img {
+    width: 50px;
+  }
+  .icall .iactions {
+    max-width: 48%;
+  }
+  .ifilters {
+    flex-wrap: wrap;
+  }
+  .ifilters label {
+    flex: 1 1 30%;
+  }
+  .icontact {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .isend {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .itopics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .interior {
+    padding: 16px 5% 24px;
+  }
+  .interior .icrumb {
+    margin-bottom: 18px;
+    gap: 0.34em;
+  }
+  .ihero,
+  .itwo,
+  .idetail,
+  .icontact,
+  .iprivacy,
+  .iabout-intro,
+  .ipartner {
+    grid-template-columns: 1fr;
+  }
+  .ihero {
+    gap: 14px;
+  }
+  .ihero > div {
+    padding: 0;
+    background: none;
+  }
+  .ihero > .iphoto {
+    height: auto;
+    aspect-ratio: 2.1;
+    object-position: center 42%;
+  }
+  .interior .iphoto {
+    border-radius: 10px;
+  }
+  .ifocus-grid {
+    grid-template-columns: 1fr;
+  }
+  .ifocus-grid article {
+    padding: 12px 0;
+  }
+  .ifocus-grid article:nth-child(even) {
+    border-left: 0;
+  }
+  .ifocus-grid article + article {
+    border-top: 1px solid #abd8d4;
+  }
+  .ifocus-grid img {
+    width: 52px;
+  }
+  .irelated,
+  .icall {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .icall .iactions {
+    max-width: none;
+  }
+  .interior .irow {
+    min-height: 96px;
+    grid-template-columns: 31% 1fr auto;
+    gap: 10px;
+  }
+  .irow > span {
+    font-size: 1.1rem;
+  }
+  .irow p {
+    font-size: 0.86rem;
+  }
+  .irow h2 {
+    font-size: 1.18rem;
+  }
+  .irow img {
+    align-self: stretch;
+  }
+  .imission ul {
+    margin-top: 0.5em;
+  }
+  .iapproach a {
+    text-align: left;
+  }
+  .ifilters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ifilters label {
+    grid-column: 1/-1;
+  }
+  .ifilters > a {
+    text-align: center;
+  }
+  .ifilters button {
+    width: 100%;
+  }
+  .ipartner img {
+    clip-path: none;
+    max-height: 185px;
+  }
+  .ithree {
+    grid-template-columns: 1fr;
+  }
+  .ithree article {
+    flex-direction: row;
+    align-items: center;
+    padding: 16px;
+  }
+  .icontact form {
+    padding: 17px;
+  }
+  .itopics {
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.9rem;
+  }
+  .icontact aside img {
+    max-height: 160px;
+    object-fit: contain;
+  }
+  .iprivacy aside img {
+    display: none;
+  }
+  .imissing {
+    min-height: 520px;
+    padding-top: 38px;
+  }
+  .imissing .iactions {
+    flex-direction: column;
+  }
+  .isample {
+    flex-wrap: wrap;
+  }
+  .isample img {
+    width: 28%;
+  }
+  .isample > div {
+    flex: 1;
+  }
+  .isample .btn {
+    margin-left: 0;
+  }
+  .interior :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+
+.interior {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.interior .btn {
+  background: #597e08;
+  color: white;
+  border: 1.5px solid #597e08;
+  padding: 0.58em 1.15em;
+  font-size: clamp(0.92rem, 1.4vw, 1.18rem);
+  line-height: 1.25;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+
+.interior .btn:hover {
+  background: #426300;
+  border-color: #426300;
+}
+
+.interior .btn.outline {
+  background: white;
+  color: #426700;
+  border-color: #67881f;
+}
+
+.interior .btn.outline:hover {
+  background: #edf5dc;
+}
+
+.icall:not(.ilight) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #005057;
+}
+
+.icall:not(.ilight)::after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    url("/art/fronds.webp") right bottom/auto 84% no-repeat,
+    url("/art/ridge.webp") left bottom/48% 18% repeat-x;
+  mix-blend-mode: lighten;
+}
+
+.ihero h1 {
+  font-size: clamp(2.25rem, 4.8vw, 4.4rem);
+}
+
+.ihero > .iphoto {
+  height: auto;
+  align-self: center;
+  max-height: 460px;
+}
+
+.ip-programmes .ihero,
+.ip-contact .ihero,
+.ip-community-innovation-development .ihero {
+  min-height: 0;
+}
+
+.ip-about .iabout-intro {
+  margin-bottom: 1.25rem;
+}
+
+.ip-about .imission .ifocus li {
+  font-size: 0.93rem;
+}
+
+.iempty {
+  background-size: min(65%, 600px) auto;
+  background-position: center 8px;
+  padding-top: clamp(100px, 10vw, 155px);
+}
+
+@media (min-width: 850px) {
+  .ip-community-innovation-development .ifocus {
+    display: grid;
+    grid-template-columns: 27% 1fr;
+    gap: 24px;
+    align-items: start;
+    background: #dff4f2 url("/art/sprigs.webp") left bottom/14% auto no-repeat;
+  }
+  .ip-community-innovation-development .ifocus-grid {
+    margin-top: 0;
+  }
+  .ip-community-innovation-development .ifocus-grid img {
+    width: clamp(55px, 6vw, 85px);
+  }
+  .ip-community-innovation-development .ihero h1,
+  .ip-community-research-solutions .ihero h1 {
+    font-size: clamp(2.4rem, 3.8vw, 3.5rem);
+  }
+  .ip-community-innovation-development .ihero {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+  .ip-about .itwo {
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+  .ip-about .iapproach {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 0.85fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .iempty {
+    background-size: 92% auto;
+    padding-top: 64px;
+  }
+  .icall:not(.ilight)::after {
+    background-size:
+      auto 45%,
+      60% 9%;
+  }
+  .idetails .btn {
+    min-width: 0;
+  }
+}
+
+.ip-about > h1:after,
+.ip-about .imission > section > h2:after,
+.ip-about .itwo h2:after,
+.ip-partner > h2:after,
+.ip-privacy > h1:after,
+.idetail section h2:after {
+  content: "";
+  display: block;
+  width: clamp(44px, 5.5vw, 80px);
+  height: 5px;
+  margin-top: 10px;
+  background: #80b411;
+}
+
+.ip-about .iabout-intro > p {
+  padding: 0 0 clamp(50px, 6vw, 90px) clamp(15px, 2vw, 30px);
+  background: url("/art/landscape.webp") center bottom / 100% auto no-repeat;
+  border-left: 1px solid #97b3af;
+}
+
+.imission .ifocus li {
+  align-items: center;
+  line-height: 1.23;
+}
+
+.imission .ifocus li img {
+  width: clamp(32px, 5vw, 70px);
+  border-radius: 5px;
+}
+
+.ip-about .iapproach a {
+  text-decoration: none;
+  justify-items: center;
+  line-height: 1.2;
+}
+
+.ip-about .iapproach a:hover strong {
+  text-decoration: underline;
+}
+
+.iapproach a img {
+  height: clamp(35px, 5vw, 70px);
+  object-fit: contain;
+  mix-blend-mode: lighten;
+}
+
+.ip-about .iapproach {
+  border-radius: 0;
+}
+
+.ip-about .iapproach a strong {
+  font-size: 1.3rem;
+}
+
+.ip-about .icall.ilight {
+  background: white url("/art/landscape.webp") bottom center / 100% 35px
+    no-repeat;
+  padding-bottom: 40px;
+}
+
+.ip-about .icall.ilight h2 {
+  font-size: clamp(1.3rem, 2.4vw, 2.15rem);
+  padding-left: clamp(44px, 7vw, 95px);
+  background: url("/art/leaves.webp") left center / auto 60% no-repeat;
+}
+
+.icontact aside h3 {
+  padding-left: 2em;
+  background: url("/art/leaves.webp") left top / 1.55em auto no-repeat;
+}
+
+.icontact aside > p {
+  padding-left: 2.4em;
+}
+
+.icontact aside > p + h3 {
+  border-top: 1px solid #99bfbd;
+  padding-top: 20px;
+  background-position: left 20px;
+}
+
+.icontact aside img {
+  mix-blend-mode: multiply;
+}
+
+.ip-contact .ihero > div {
+  background: none;
+}
+
+.ip-contact .ihero {
+  grid-template-columns: 0.7fr 1.3fr;
+}
+
+.ip-programmes .ihero h1 {
+  font-size: clamp(2.1rem, 4.15vw, 3.9rem);
+}
+
+.ip-programmes > .ihero {
+  grid-template-columns: 0.88fr 1.12fr;
+}
+
+.isample {
+  display: grid;
+  grid-template-columns: 16% 14% 1fr auto;
+  border: 1px solid #d0dcdc;
+  border-radius: 10px;
+  gap: clamp(8px, 1.4vw, 20px);
+  padding: clamp(7px, 0.8vw, 12px);
+}
+
+.isample img {
+  width: 100%;
+  height: auto;
+}
+
+.isample h3 a {
+  text-decoration: none;
+}
+
+.isample h3 a:hover {
+  text-decoration: underline;
+}
+
+.isample dl {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.85fr 0.85fr 0.95fr;
+}
+
+.isample dl > div {
+  padding: 5px 12px;
+  border-left: 1px solid #cad9d8;
+}
+
+.isample dt {
+  font-weight: 750;
+}
+
+.isample dd,
+.isample dt {
+  font-size: clamp(0.77rem, 0.95vw, 0.92rem);
+  line-height: 1.23;
+}
+
+.isample dd {
+  margin: 4px 0 0;
+}
+
+.isample + .isample {
+  margin-top: 8px;
+}
+
+.isample-enquiry {
+  text-align: center;
+}
+
+.isample-enquiry .btn {
+  margin-top: 12px;
+}
+
+.ip-programmes > h2 {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+}
+
+@media (max-width: 1000px) {
+  .isample {
+    grid-template-columns: 22% 1fr auto;
+  }
+  .isample dl {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .isample dl > div:first-child {
+    border: 0;
+  }
+  .isample img {
+    max-height: 95px;
+  }
+  .isample h3 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ip-contact .ihero,
+  .ip-programmes > .ihero {
+    grid-template-columns: 1fr;
+  }
+  .ip-about .iabout-intro > p {
+    min-height: 0;
+    padding-bottom: 45px;
+  }
+  .ip-about .iapproach {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ip-about .iapproach a {
+    text-align: center;
+    padding: 6px;
+  }
+  .imission .ifocus li {
+    gap: 5px;
+    padding: 6px 0;
+  }
+  .imission .ifocus li img {
+    width: 26px;
+  }
+  .isample {
+    grid-template-columns: 30% 1fr;
+  }
+  .isample dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .isample dl > div {
+    padding: 4px 6px;
+    border: 0;
+  }
+  .isample > .btn {
+    grid-column: 1/-1;
+  }
+  .iapproach a img {
+    height: 38px;
+  }
+}
+
+.ip-programmes > h2 small {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-left: 0.3em;
+  font-size: clamp(1rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+
+.interior .itag {
+  background: #567c05;
+}
+
+.idetail .itag,
+.ip-privacy .ilead {
+  display: inline-block;
+  background: #edf6da;
+  color: #335d09;
+  font-size: clamp(0.86rem, 1.2vw, 1.05rem);
+  border-radius: 6px;
+  padding: 5px 12px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.idetails dt {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.idetails dt img {
+  width: clamp(24px, 3vw, 42px);
+  height: auto;
+}
+
+.idetails div {
+  align-items: center;
+}
+
+.idetails > p {
+  background: #eaf6d8 url("/art/leaves.webp") 12px center / 23px auto no-repeat;
+  font-size: 1rem;
+  font-weight: 650;
+  padding: 12px 12px 12px 45px;
+  border-radius: 8px;
+}
+
+.ip-privacy {
+  background: white url("/art/privacyMount.webp") 95% 64px/52% auto no-repeat;
+}
+
+.ip-privacy .ilead {
+  margin-top: 7px;
+  background: #ddf4f1;
+  color: var(--ink);
+}
+
+.iprivacy section h2:after,
+.iprivacy aside h2:after {
+  content: "";
+  display: block;
+  width: 47px;
+  height: 4px;
+  margin-top: 6px;
+  background: #80b411;
+}
+
+.iprivacy aside h2:after {
+  margin-bottom: 9px;
+}
+
+.ip-partner > .ithree:not(.plain) + h2 {
+  background: url("/art/separator.webp") center top / 100% auto no-repeat;
+  padding-top: clamp(40px, 7vw, 95px);
+}
+
+.ip-partner .ipartner > div {
+  position: relative;
+  isolation: isolate;
+  background: url("/art/partnerMount.webp") left bottom / 90% auto no-repeat;
+}
+
+.ipartner img {
+  clip-path: polygon(23% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.ip-partner .plain article + article {
+  border-left: 1px solid #c6d8d7;
+}
+
+.ip-partner .plain img {
+  max-height: 3.2em;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .ip-privacy {
+    background-size: 47% auto;
+    background-position: right 95px;
+  }
+  .ipartner img {
+    clip-path: polygon(23% 0, 100% 0, 100% 100%, 0 100%);
+    background: #004b50;
+  }
+  .ip-partner .plain article + article {
+    border-left: 0;
+    border-top: 1px solid #d2e3e2;
+  }
+}

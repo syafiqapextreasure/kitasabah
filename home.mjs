@@ -1,0 +1,111 @@
+const navigation = [
+  ["Home", "/"],
+  ["About Us", "/about/"],
+  ["Our Pillars", "/pillars/"],
+  ["Programmes", "/programmes/"],
+  ["Partner with Us", "/partner/"],
+  ["Contact", "/contact/"],
+];
+
+const pillars = [
+  [
+    "Women Empowerment",
+    "Skills, enterprise and financial independence.",
+    "women-empowerment",
+  ],
+  [
+    "Children & Technology",
+    "Digital literacy, AI awareness and creative learning.",
+    "children-technology",
+  ],
+  [
+    "Youth & Career Development",
+    "Career guidance, vocational skills and work readiness.",
+    "youth-career-development",
+  ],
+  [
+    "Sabah Community Research & Solutions",
+    "Listen to local needs and develop practical responses.",
+    "community-research-solutions",
+  ],
+  [
+    "Community Innovation & Social Development",
+    "Build sustainable solutions together.",
+    "community-innovation-development",
+  ],
+];
+
+const approach = [
+  ["Knowledge", "Education and lifelong learning.", "knowledge"],
+  ["Technology", "Digital skills for everyday life.", "technology"],
+  ["Aspiration", "Confidence to shape a better future.", "aspiration"],
+];
+
+const arrow =
+  '<svg class="arrow-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const amp = (value) => value.replaceAll("&", "&amp;");
+
+export function header(pathname) {
+  return `<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand-link" href="/" aria-label="KITA SABAH home"><img src="/brand/logo.png" width="229" height="66" alt="KITA SABAH, Persatuan Kesatuan Ilmu, Teknologi &amp; Aspirasi Sabah"></a>
+    <button class="menu-button" type="button" data-menu aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">${navigation
+      .map(([name, href]) => {
+        const current = pathname === href;
+        const section = href !== "/" && pathname.startsWith(href);
+        return `<a href="${href}"${current ? ' aria-current="page"' : section ? ' class="current-section"' : ""}>${name}</a>`;
+      })
+      .join("")}</nav>
+  </div></header>`;
+}
+
+export function footer() {
+  const links = [
+    navigation[1],
+    ...navigation.slice(3),
+    ["Privacy Notice", "/privacy/"],
+  ];
+  return `<footer class="site-footer"><div class="footer-inner">
+    <a class="footer-brand" href="/" aria-label="KITA SABAH home"><img src="/brand/footer-mark.png" width="44" height="44" alt=""><span>KITA SABAH</span></a>
+    <div class="footer-motto"><p lang="ms">Memperkasa Ilmu, Mencipta Peluang, Membina Masa Depan.</p><p>An Aspiration for All Sabahans.</p></div>
+    <nav class="footer-nav" aria-label="Footer navigation">${links.map(([name, href]) => `<a href="${href}">${name}</a>`).join("")}</nav>
+  </div></footer>`;
+}
+
+export function home() {
+  return `<div class="home">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero-art"></div>
+      <div class="home-hero-content"><h1 id="home-title">An Aspiration for All Sabahans.</h1>
+        <p>Knowledge, technology and opportunity for Sabah communities.</p>
+        <a class="home-button hero-button" href="#programme-finder">Find a programme</a>
+      </div>
+    </section>
+    <section id="programme-finder" class="programme-finder" aria-labelledby="finder-title" tabindex="-1">
+      <div class="finder-intro"><h2 id="finder-title">Find a programme</h2><p>Explore opportunities across our pillars for individuals, communities and organisations.</p></div>
+      <div class="finder-controls"><form class="finder-form" action="/programmes/" method="get">
+        <div><label for="finder-pillar">Pillar</label><select id="finder-pillar" name="pillar"><option value="">All pillars</option>${pillars.map(([name, , slug]) => `<option value="${slug}">${amp(name)}</option>`).join("")}</select></div>
+        <div><label for="finder-audience">Audience</label><select id="finder-audience" name="audience"><option value="">All audiences</option><option>Adult learners</option><option>Single mothers and women</option><option>School students</option><option>Youth and jobseekers</option><option>Community members</option><option>Small entrepreneurs</option></select></div>
+        <button type="submit" class="home-button">Browse programmes</button>
+      </form>
+      <div class="finder-enquiry"><p>Ask us about opportunities in your district.</p><a class="home-button home-button-outline" href="/contact/?topic=Programme+enquiry">Make an enquiry</a></div></div>
+    </section>
+    <section class="home-pillars" aria-labelledby="pillars-title"><div class="home-pillars-inner">
+      <div class="pillars-summary"><h2 id="pillars-title">Our five pillars</h2><span class="home-rule"></span><p>Community-led focus areas to strengthen people, knowledge, opportunity and innovation for Sabah.</p></div>
+      <ul class="home-pillar-list">${pillars.map(([name, description, slug]) => `<li><a href="/pillars/${slug}/"><span><strong>${amp(name)}</strong><span>${description}</span></span>${arrow}</a></li>`).join("")}</ul>
+    </div></section>
+    <section class="home-approach" aria-labelledby="approach-title"><div class="home-approach-inner">
+      <div class="approach-summary"><h2 id="approach-title">Our approach</h2><span class="home-rule"></span></div>
+      ${approach.map(([name, description, art]) => `<div class="approach-item"><img src="/brand/${art}.png" width="100" height="59" alt=""><h3>${name}</h3><p>${description}</p></div>`).join("")}
+    </div></section>
+    <section class="home-about" aria-labelledby="home-about-title">
+      <img class="home-about-photo" src="/brand/community.webp" width="564" height="194" alt="A facilitator speaks with residents at an open-air community workshop." loading="lazy">
+      <div class="home-about-copy"><h2 id="home-about-title">About KITA SABAH</h2><span class="home-rule"></span><p>We connect Sabah communities with knowledge, technology and opportunities to build a more resilient future.</p><a class="home-button home-button-outline" href="/about/">About Us ${arrow}</a></div>
+    </section>
+    <div class="home-action-cards">
+      <section class="home-action-card action-partner" aria-labelledby="home-partner-title"><p class="action-audience">For organisations</p><h2 id="home-partner-title">Partner with us</h2><p>Collaborate to expand opportunities and create greater impact for Sabah communities.</p><a class="home-button" href="/partner/">Propose a partnership ${arrow}</a></section>
+      <section class="home-action-card action-resident" aria-labelledby="home-contact-title"><p class="action-audience">For residents</p><h2 id="home-contact-title">Share a community need</h2><p>Tell us about a local challenge or opportunity in your area. Your input helps shape our efforts.</p><a class="home-button home-button-outline" href="/contact/?topic=Community+need">Contact us ${arrow}</a></section>
+    </div>
+  </div>`;
+}
