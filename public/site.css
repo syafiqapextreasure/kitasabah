@@ -608,7 +608,7 @@
 .action-partner {
   background:
     url("/brand/partner-leaves.png") right bottom / auto 69% no-repeat,
-    linear-gradient(112deg, #0d5964, #0b5660);
+    linear-gradient(112deg, #0d5964, #0b5660) center / 100% 100% no-repeat;
   color: #fff;
   padding-inline-start: calc(39 * var(--art-unit));
 }
@@ -883,6 +883,11 @@
   .home-action-card {
     padding: 18px 20px;
     min-height: 0;
+  }
+  .action-partner {
+    background-size: auto 48%, 100% 100%;
+  }
+  .action-resident {
     background-size: auto 48%;
   }
   .home-action-card h2 {

@@ -1,4 +1,4 @@
-import { audiences } from "./common.mjs";
+import { audiences, esc } from "./common.mjs";
 const navigation = [
   ["Home", "/"],
   ["About Us", "/about/"],
@@ -46,7 +46,8 @@ const arrow =
   '<svg class="arrow-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const amp = (value) => value.replaceAll("&", "&amp;");
 
-export function header(pathname) {
+export function header(pathname, language = "en", query = "") {
+  const address = esc(pathname + query);
   return `<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner">
     <a class="brand-link" href="/" aria-label="KITA SABAH home"><img src="/brand/logo.svg" width="229" height="66" alt="KITA SABAH, Persatuan Kesatuan Ilmu, Teknologi &amp; Aspirasi Sabah"></a>
@@ -58,6 +59,10 @@ export function header(pathname) {
         return `<a href="${href}"${current ? ' aria-current="page"' : section ? ' class="current-section"' : ""}>${name}</a>`;
       })
       .join("")}</nav>
+    <div class="language-switch" role="group" aria-label="${language === "ms" ? "Pilihan bahasa" : "Language selection"}">
+      <a href="${address}" lang="en" hreflang="en-MY" title="English" aria-label="English"${language === "en" ? ' aria-current="true"' : ""}>EN</a>
+      <a href="/ms${address}" lang="ms" hreflang="ms-MY" title="Bahasa Melayu" aria-label="Bahasa Melayu"${language === "ms" ? ' aria-current="true"' : ""}>BM</a>
+    </div>
   </div></header>`;
 }
 
@@ -90,7 +95,7 @@ export function home() {
       <div class="finder-intro"><h2 id="finder-title">Find a programme</h2><p>Explore opportunities across our pillars for individuals, communities and organisations.</p></div>
       <div class="finder-controls"><form class="finder-form" action="/programmes/" method="get">
         <div><label for="finder-pillar">Pillar</label><select id="finder-pillar" name="pillar"><option value="">All pillars</option>${pillars.map(([name, , slug]) => `<option value="${slug}">${amp(name)}</option>`).join("")}</select></div>
-        <div><label for="finder-audience">Audience</label><select id="finder-audience" name="audience"><option value="">All audiences</option>${audiences.map(a=>'<option>'+a+'</option>').join('')}</select></div>
+        <div><label for="finder-audience">Audience</label><select id="finder-audience" name="audience"><option value="">All audiences</option>${audiences.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join('')}</select></div>
         <button type="submit" class="home-button">Browse programmes</button>
       </form>
       <div class="finder-enquiry"><p>Ask us about opportunities in your district.</p><a class="home-button home-button-outline" href="/contact/?topic=Programme+enquiry">Make an enquiry</a></div></div>

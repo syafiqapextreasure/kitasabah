@@ -21,6 +21,7 @@ async function changeMonth(url, focusType) {
     current.replaceWith(next);
     next.classList.add("cal-swap");
     history.replaceState(history.state, "", url);
+    window.dispatchEvent(new Event("calendar:navigate"));
     const focus =
       focusType === "filters"
         ? next.querySelector("button[type=submit]")

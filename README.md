@@ -20,6 +20,10 @@ After deployment, attach **www.kitasabah.com** as a Worker custom domain in the 
 
 ## Editorial workflow
 
+English uses the existing public URLs. Bahasa Melayu uses the same paths under `/ms/`. The header language switch preserves the current page and its filters. The 2027 curriculum includes Malay copy. Staff can add Malay overrides for new programme descriptions and pillar introductions in the editor.
+
+Shared links include a branded 1200 × 630 JPEG in their Open Graph and Twitter card metadata. The image URL uses the request host so previews work on both the Workers hostname and the custom domain.
+
 Set strong, different Worker secrets named `EDITOR_PASSWORD` and `PUBLISHER_PASSWORD` with Wrangler secret put or the Cloudflare dashboard. Keep local secrets in the ignored .dev.vars file. Visit `/manage/` over HTTPS and sign in as **editor** or **publisher** with the corresponding secret. Editors save drafts and preview them. Publishers also publish, withdraw and read the staff enquiry inbox. Existing pages stay live while a revised draft is being prepared. Concurrent edits prompt the second editor to reopen the record.
 
 The 2027 plan imports once per database. Publishers can reschedule or withdraw individual entries without the import restoring them. Set the calendar date to make a programme appear in that month of the 2027 calendar. Proposed sessions accept enquiries only. Create a programme, choose its audience and pillar, enter eligibility and participation details, add one activity or takeaway per line, and publish. Programme URLs use the stable slug. The directory, related pillar list and XML sitemap update from published records. Open registration closes automatically at its Sabah-local deadline. Editors can also update pillar introductions.

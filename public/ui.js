@@ -23,6 +23,18 @@ function capitalizeOptions(root) {
 
 capitalizeOptions(document);
 
+function syncLanguageLinks() {
+  for (const link of document.querySelectorAll(".language-switch a")) {
+    const address = new URL(link.href);
+    address.search = location.search;
+    address.hash = location.hash;
+    link.href = address.href;
+  }
+}
+syncLanguageLinks();
+window.addEventListener("hashchange", syncLanguageLinks);
+window.addEventListener("calendar:navigate", syncLanguageLinks);
+
 // The calendar can replace its own markup without navigating to a new page.
 const calendarParent = document.getElementById("programme-calendar")?.parentElement;
 if (calendarParent) {
@@ -74,7 +86,7 @@ if (form) {
     try {
       const values = Object.fromEntries(new FormData(form));
       values.requestId = key;
-      const response = await fetch("/api/enquiry", {
+      const response = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
@@ -82,7 +94,7 @@ if (form) {
       const result = await response.json();
       if (!response.ok)
         throw Error(
-          result.message || "Please check your entries and try again.",
+          result.message || (document.documentElement.lang.startsWith("ms") ? "Semak maklumat anda dan cuba lagi." : "Please check your entries and try again."),
         );
       feedback.textContent = result.message;
       form.reset();
@@ -90,7 +102,7 @@ if (form) {
     } catch (error) {
       feedback.textContent =
         error instanceof TypeError
-          ? "Your message could not be delivered. Check your connection and try again."
+          ? (document.documentElement.lang.startsWith("ms") ? "Mesej anda tidak dapat dihantar. Semak sambungan internet dan cuba lagi." : "Your message could not be delivered. Check your connection and try again.")
           : error.message;
     } finally {
       button.disabled = false;

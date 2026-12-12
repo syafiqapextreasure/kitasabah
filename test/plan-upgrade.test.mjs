@@ -108,3 +108,59 @@ test("curriculum upgrade retries atomically and preserves independent editorial 
   const firstPass = office.drafts();
   assert.deepEqual(open().drafts(), firstPass);
 });
+
+test("Malay editorial overrides respect roles, form validation, versioning and English filtering keys", async (t) => {
+  const { manage } = await import("../staff.mjs");
+  const { localizedProgramme } = await import("../programme-locales.mjs");
+  const { timingSafeEqual } = await import("node:crypto");
+  if (!crypto.subtle.timingSafeEqual) {
+    Object.defineProperty(crypto.subtle, "timingSafeEqual", { configurable: true, value: timingSafeEqual });
+    t.after(() => delete crypto.subtle.timingSafeEqual);
+  }
+  const office = fixture(t).open();
+  const initial = plan2027[0];
+  const env = { EDITOR_PASSWORD: "editor-fixture", PUBLISHER_PASSWORD: "publisher-fixture" };
+  const root = "https://example.test/manage/";
+  const request = (role, fields, path = "") => {
+    const headers = { Authorization: "Basic " + btoa(role + ":" + role + "-fixture") };
+    const options = fields
+      ? { method: "POST", headers: { ...headers, Origin: "https://example.test" }, body: new URLSearchParams(fields) }
+      : { headers };
+    return manage(new Request(root + path, options), env, office);
+  };
+  const edit = "?edit=" + encodeURIComponent(initial.id);
+  const form = await (await request("editor", null, edit)).text();
+  assert.match(form, /name="ms.title" lang="ms-MY"/);
+  assert.doesNotMatch(form, /name="ms.title"[^>]*required/);
+  const record = { ...initial, version: "1", action: "draft", "ms.title": "Jualan <pertama>", "ms.summary": "Ringkasan baharu." };
+  assert.equal((await request("editor", { ...record, "ms.title": "x".repeat(501) })).status, 422);
+  assert.equal((await request("editor", { ...record, action: "publish" })).status, 403);
+  assert.equal((await request("editor", record)).status, 303);
+  const published = () => office.live().find((p) => p.id === initial.id);
+  assert.equal(published().ms, undefined);
+  const preview = await (await request("editor", null, edit + "&preview=ms")).text();
+  assert.match(preview, /Jualan &lt;pertama&gt;/);
+  assert.match(preview, /Senaraikan tiga kemahiran/);
+  assert.equal((await request("publisher", { ...record, action: "publish" })).status, 409);
+  assert.equal((await request("publisher", { ...initial, version: "2", action: "publish" })).status, 303);
+  const visible = localizedProgramme(published());
+  assert.equal(visible.title, "Jualan <pertama>");
+  assert.equal(published().title, initial.title);
+  for (const key of ["audience", "status", "pillar", "id", "slug", "calendarDate", "description"])
+    assert.equal(visible[key], initial[key]);
+  const tampered = localizedProgramme({ ...published(), ms: { ...visible.ms, slug: "changed", pillar: "unknown", status: "Closed" } });
+  for (const key of ["slug", "pillar", "status"]) assert.equal(tampered[key], initial[key]);
+  assert.equal((await request("publisher", { ...initial, version: "3", action: "publish", "ms.title": "" })).status, 303);
+  assert.equal(localizedProgramme(published()).title, initial.title);
+  assert.equal(localizedProgramme(published()).summary, "Ringkasan baharu.");
+
+  const pillar = { type: "pillar", slug: initial.pillar, intro: "A pillar introduction.", introMs: "Pengenalan teras.", version: "0", action: "publish" };
+  assert.equal((await request("publisher", { ...pillar, introMs: "x".repeat(701) })).status, 422);
+  assert.equal((await request("publisher", pillar)).status, 303);
+  const savedPillar = () => office.live().find((p) => p.id === "pillar:" + initial.pillar);
+  const { introMs, ...olderForm } = pillar;
+  assert.equal((await request("publisher", { ...olderForm, version: "1" })).status, 303);
+  assert.equal(savedPillar().introMs, introMs);
+  assert.equal((await request("publisher", { ...olderForm, version: "2", introMs: "" })).status, 303);
+  assert.equal(savedPillar().introMs, "");
+});

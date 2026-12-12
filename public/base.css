@@ -139,6 +139,39 @@ h3 {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.language-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid #bfd3cc;
+  border-radius: 7px;
+  background: #f4f8f6;
+}
+.language-switch a {
+  color: #234a44;
+  text-decoration: none;
+  padding: .52em .56em;
+  font-size: clamp(.8rem, 1vw, 1rem);
+  line-height: 1.1;
+  font-weight: 750;
+  border-radius: 4px;
+}
+.language-switch a[aria-current] { background: #075259; color: white; }
+@media (max-width: 1270px) and (min-width: 821px) {
+  .site-header .header-inner { width: 96%; gap: .6rem; }
+  .site-header .site-nav { gap: clamp(8px, 1vw, 16px); }
+  .site-header .site-nav a { font-size: clamp(12px, 1.1vw, 16px); }
+  .site-header .brand-link img { width: clamp(140px, 15vw, 210px); }
+}
+@media (max-width: 820px) {
+  .site-header .header-inner { width: 94%; gap: .4rem; }
+  .site-header .brand-link { margin-inline-end: auto; min-width: 0; flex-shrink: 1; }
+  .site-header .brand-link img { width: clamp(122px, 32vw, 195px); }
+  .site-header .menu-button { order: 3; }
+}
 .office .error {
   color: #8b2b27;
 }

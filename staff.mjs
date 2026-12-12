@@ -1,4 +1,6 @@
 import { esc, pillars, audiences } from "./common.mjs";
+import { localizedProgramme, malayProgrammeFields } from "./programme-locales.mjs";
+import { malay } from "./language.mjs";
 import { programmePage } from "./management.mjs";
 
 async function roleOf(request, env) {
@@ -79,11 +81,13 @@ const options = {
   audience: audiences,
   status: ["Upcoming", "Open", "Proposed", "Closed", "Completed"],
 };
-function field(key, p, id) {
-  const value = p[key] ?? "";
+const longFields = ["description", "activities", "takeaways", "results", "eligibility"];
+function field(key, p, id, malay = false) {
+  const value = (malay ? p.ms?.[key] : p[key]) ?? "";
+  const name = malay ? "ms." + key : key;
   let control;
   const attrs =
-    ' name="' + key + '" ' + (required.includes(key) ? "required " : "");
+    ' name="' + name + '" ' + (malay ? 'lang="ms-MY" ' : required.includes(key) ? "required " : "");
   if (options[key])
     control =
       "<select" +
@@ -102,7 +106,7 @@ function field(key, p, id) {
         )
         .join("") +
       "</select>";
-  else if (["description", "activities", "takeaways", "results", "eligibility"].includes(key))
+  else if (longFields.includes(key))
     control =
       "<textarea" +
       attrs +
@@ -164,8 +168,10 @@ export async function manage(request, env, office) {
     )
       return page("Submit the staff form.", 415);
     const text = await request.text();
-    if (text.length > 50000) return page("Shorten this record.", 413);
+    if (text.length > 100000) return page("Shorten this record.", 413);
     const data = Object.fromEntries(new URLSearchParams(text));
+    const englishLength = text.split("&").filter(pair => !pair.startsWith("ms.") && !pair.startsWith("introMs=")).join("&").length;
+    if (englishLength > 50000) return page("Shorten this record.", 413);
     const action = data.action;
     if (
       !["draft", "publish", "withdraw"].includes(action) ||
@@ -177,18 +183,27 @@ export async function manage(request, env, office) {
       if (
         !Object.hasOwn(pillars, data.slug) ||
         !data.intro?.trim() ||
-        data.intro.length > 700
+        data.intro.length > 700 || (data.introMs?.length || 0) > 700
       )
         return page("Choose a pillar and enter a short introduction.", 422);
       record = {
         id: "pillar:" + data.slug,
         type: "pillar",
         intro: data.intro.trim(),
+        ...(Object.hasOwn(data, "introMs") ? { introMs: data.introMs.trim() } : {}),
       };
     } else {
       record = { type: "programme" };
       for (const key of Object.keys(labels))
         record[key] = (data[key] || "").trim();
+      for (const key of malayProgrammeFields) {
+        const name = "ms." + key;
+        if (!Object.hasOwn(data, name)) continue;
+        const value = data[name].trim();
+        if (value.length > (longFields.includes(key) ? 4000 : 500))
+          return page("Shorten the Malay text for " + esc(labels[key]) + ".", 422);
+        (record.ms ??= {})[key] = value;
+      }
       if (
         record.calendarDate &&
         (!/^\d{4}-\d{2}-\d{2}$/.test(record.calendarDate) ||
@@ -281,16 +296,24 @@ export async function manage(request, env, office) {
           slug +
           '"><label>Introduction<textarea name="intro" maxlength="700" required>' +
           esc(existing?.draft.intro) +
+          '</textarea></label><label>Malay introduction (optional)<textarea lang="ms-MY" name="introMs" maxlength="700">' +
+          esc(existing?.draft.introMs) +
           "</textarea></label>" +
           actions(role) +
           "</form>",
       );
     }
     if (id !== "new" && !existing) return page("Record not found.", 404);
-    if (existing && u.searchParams.has("preview"))
-      return page(
-        "<p>Private draft preview</p>" + programmePage(existing.draft),
-      );
+    if (existing && u.searchParams.has("preview")) {
+      let display = existing.draft;
+      if (u.searchParams.get("preview") === "ms") {
+        display = { ...localizedProgramme(existing.draft) };
+        for (const key of malayProgrammeFields) {
+          if (display[key] && !existing.draft.ms?.[key]) display[key] = malay(display[key]);
+        }
+      }
+      return page("<p>Private draft preview</p>" + programmePage(display));
+    }
     return page(
       "<h1>" +
         esc(existing?.draft.title || "New programme") +
@@ -298,7 +321,9 @@ export async function manage(request, env, office) {
         (existing
           ? '<p><a href="?edit=' +
             encodeURIComponent(id) +
-            '&amp;preview=1">Preview saved draft</a></p>'
+            '&amp;preview=1">Preview saved draft</a> · <a href="?edit=' +
+            encodeURIComponent(id) +
+            '&amp;preview=ms">Preview Malay copy</a></p>'
           : "") +
         '<form method="post">' +
         v +
@@ -306,7 +331,9 @@ export async function manage(request, env, office) {
         Object.keys(labels)
           .map((k) => field(k, existing?.draft || {}, existing?.id))
           .join("") +
-        "</div>" +
+        '</div><details><summary>Malay programme copy (optional)</summary><p>Fill in the fields you want to override on the Malay site. Leave a field blank to use the existing site translation or English copy.</p><div class="office-grid">' +
+        malayProgrammeFields.map(key => field(key, existing?.draft || {}, existing?.id, true)).join("") +
+        "</div></details>" +
         actions(role) +
         "</form>",
     );

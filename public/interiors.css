@@ -553,7 +553,6 @@
 
 .icontact aside img {
   width: 100%;
-  mix-blend-mode: multiply;
   margin-top: 40px;
 }
 
@@ -870,9 +869,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    url("/art/fronds.webp") right bottom/auto 84% no-repeat,
-    url("/art/ridge.webp") left bottom / auto clamp(18px, 3vw, 46px) repeat-x;
-  mix-blend-mode: lighten;
+    url("/brand/partner-leaves.png") right bottom / auto min(84%, 190px) no-repeat,
+    url("/brand/callout-hills.webp") center bottom / auto clamp(24px, 4vw, 55px) no-repeat;
 }
 
 .ihero h1 {
@@ -911,7 +909,7 @@
     grid-template-columns: 27% 1fr;
     gap: 24px;
     align-items: start;
-    background: #dff4f2 url("/art/sprigs.webp") left bottom/14% auto no-repeat;
+    background: #dff4f2 url("/art/sprigs.svg") left bottom / 14% auto no-repeat;
   }
   .ip-community-innovation-development .ifocus-grid {
     margin-top: 0;
@@ -943,7 +941,7 @@
   .icall:not(.ilight)::after {
     background-size:
       auto 45%,
-      auto 18px;
+      auto 24px;
   }
   .idetails .btn {
     min-width: 0;
@@ -1029,10 +1027,6 @@
   border-top: 1px solid #99bfbd;
   padding-top: 20px;
   background-position: left 20px;
-}
-
-.icontact aside img {
-  mix-blend-mode: multiply;
 }
 
 .ip-contact .ihero > div {
@@ -1432,7 +1426,7 @@
 }
 
 .public-programme .office-grid section:first-child {
-  background: #e4f4f1 url("/art/sprigs.webp") right bottom / clamp(70px, 8vw, 140px) auto no-repeat;
+  background: #e4f4f1 url("/art/sprigs.svg") right bottom / clamp(70px, 8vw, 140px) auto no-repeat;
 }
 
 .public-programme .office-grid section + section {

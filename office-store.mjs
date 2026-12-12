@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { malayProgrammeFields } from "./programme-locales.mjs";
 import { originalPlan2027, plan2027 } from "./plan-2027.mjs";
 
 // Drafts and published snapshots can differ. Upgrade only a snapshot that
@@ -83,10 +84,26 @@ export class CommunityOffice extends DurableObject {
   }
   save(record, expected, action) {
     const old = this.db
-      .exec("SELECT version,published FROM documents WHERE id=?", record.id)
+      .exec("SELECT version,published,draft FROM documents WHERE id=?", record.id)
       .toArray()[0];
     if ((old?.version ?? 0) !== expected) return false;
-    const draft = JSON.stringify(record);
+    // Older forms may omit the Malay inputs. A submitted blank explicitly clears
+    // that field; an omitted input leaves its previously saved value intact.
+    const previous = old && JSON.parse(old.draft);
+    const next = { ...record };
+    if (record.type === "programme") {
+      const ms = { ...previous?.ms };
+      for (const field of malayProgrammeFields) {
+        if (!Object.hasOwn(record.ms || {}, field)) continue;
+        if (record.ms[field]) ms[field] = record.ms[field];
+        else delete ms[field];
+      }
+      if (Object.keys(ms).length) next.ms = ms;
+      else delete next.ms;
+    } else if (!Object.hasOwn(record, "introMs") && previous?.introMs) {
+      next.introMs = previous.introMs;
+    }
+    const draft = JSON.stringify(next);
     const pub =
       action === "publish"
         ? draft
